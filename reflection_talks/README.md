@@ -43,6 +43,8 @@ src/
   pages/              ← câte o componentă pe pagină
   index.css           ← paletă, tonuri de secțiune, butoane, animații
   App.css             ← stilurile componentelor + responsive
+public/
+  images/             ← pozele site-ului (WebP) și semnătura (PNG)
 ```
 
 ## Deploy
@@ -55,8 +57,6 @@ rulează de la `/`.
 
 ## Înainte de lansare
 
-- **Imaginile** sunt încă servite de pe site-ul Canva (`ASSETS` în `content.ts`). Descarcă-le în
-  `public/images/` și schimbă `ASSETS` în `'/images/'`, altfel dispar dacă site-ul Canva e șters.
 - **Datele din Destiny Program** („We take off in January”, early-bird până la 1 December)
   sunt preluate ca atare — actualizează-le în `content.ts`.
 - **Rezervările** se fac prin email (ca în original). Dacă se folosește Calendly sau altceva,

@@ -4,9 +4,9 @@
 // tipar evidente corectate). Nu este nevoie să atingi vreo componentă.
 // ---------------------------------------------------------------------------
 
-// Imaginile sunt încă servite de pe site-ul Canva. Pentru producție, descarcă-le
-// în public/images/ și schimbă ASSETS în '/images/'.
-const ASSETS = 'https://reflectiontalks.my.canva.site/_assets/media/'
+// Imaginile sunt în public/images/ (WebP, redimensionate pentru ecrane retina).
+// BASE_URL include prefixul de pe GitHub Pages (/ReflectionTalks/); local e '/'.
+const ASSETS = `${import.meta.env.BASE_URL}images/`
 
 // focus = punctul din poză care rămâne în centrul cadrului (object-position),
 // zoom = cât de mult mărim poza în cadru (decupajul din Canva).
@@ -14,70 +14,70 @@ export type Photo = { src: string; alt: string; focus?: string; zoom?: number }
 
 export const images = {
   hero: {
-    src: `${ASSETS}acde6a2699e1f02d686dcf1b8a124d8d.jpg`,
+    src: `${ASSETS}hero.webp`,
     alt: 'Portrait of Sabina Oulham',
     focus: '38% 62%',
     zoom: 1.7,
   },
   banner: {
-    src: `${ASSETS}5206cb3ca8b49031f356eecc8d966eed.jpg`,
+    src: `${ASSETS}portrait-smile.webp`,
     alt: 'Sabina Oulham smiling, hand in her hair',
     focus: '50% 57%',
   },
   gifts: {
-    src: `${ASSETS}5206cb3ca8b49031f356eecc8d966eed.jpg`,
+    src: `${ASSETS}portrait-smile.webp`,
     alt: 'Sabina Oulham smiling softly',
     focus: '53% 62%',
     zoom: 1.5,
   },
   destiny: {
-    src: `${ASSETS}1a319c0553d9d2a10e45ae4114a73436.jpg`,
+    src: `${ASSETS}destiny.webp`,
     alt: 'Sabina Oulham blowing a kiss',
     focus: '53% 68%',
     zoom: 1.6,
   },
   community: {
-    src: `${ASSETS}7d91db92f51b13428350471f56ef9943.jpg`,
+    src: `${ASSETS}community.webp`,
     alt: 'Close-up portrait of Sabina Oulham',
     focus: '33% 62%',
     zoom: 1.6,
   },
   podcast: {
-    src: `${ASSETS}ac4e73f4497cf0be422935a6468fdbc6.jpg`,
+    src: `${ASSETS}podcast.webp`,
     alt: 'Sabina Oulham, podcast host',
     focus: '53% 62%',
     zoom: 1.5,
   },
   contact: {
-    src: `${ASSETS}69dead92ca53deebd9c60bdf5baed820.jpg`,
+    src: `${ASSETS}contact.webp`,
     alt: 'Sabina Oulham looking into the camera',
     focus: '18% 54%',
     zoom: 1.4,
   },
-  signature: `${ASSETS}28353acc1061a564242074c6c78b57a1.png`,
+  signature: `${ASSETS}signature.png`,
   family: [
     {
-      src: `${ASSETS}e192498bc37f7ee92f7cda6b88f04fc7.jpg`,
+      src: `${ASSETS}family-1.webp`,
       alt: 'Sabina smiling, sitting in the grass',
       focus: '50% 30%',
     },
     {
-      src: `${ASSETS}ef7ff1b12027486b45845d4583343e38.jpg`,
+      src: `${ASSETS}family-2.webp`,
       alt: 'One of Sabina’s children in profile',
       focus: '42% 35%',
     },
     {
-      src: `${ASSETS}294cd802fceeeea0e64e0562c256b1ad.jpg`,
+      src: `${ASSETS}family-3.webp`,
       alt: 'One of Sabina’s children smiling outdoors',
       focus: '67% 22%',
     },
     {
-      src: `${ASSETS}f23d3ad51fdbbbe46a39ea60123721c8.jpg`,
+      src: `${ASSETS}family-4.webp`,
       alt: 'One of Sabina’s children in a dark jacket',
       focus: '45% 35%',
     },
     {
-      src: `${ASSETS}7a36611264f70dbc7c7ad7d8b95351c8.jpg`,
+      src: `${ASSETS}family-5.webp`,
       alt: 'Sabina’s children together, making peace signs',
       focus: '55% 45%',
     },
