@@ -1,5 +1,5 @@
 import { useGSAP } from '@gsap/react'
-import { useRef, type CSSProperties } from 'react'
+import { Fragment, useRef, type CSSProperties } from 'react'
 import { river } from '../data/content'
 import { gsap, reducedMotion, revealLines } from '../lib/motion'
 import { stopTransition } from '../lib/useRiverNavigate'
@@ -24,16 +24,44 @@ export default function HomeStops() {
       const root = rootRef.current
       if (!root || reducedMotion()) return
       root.querySelectorAll('[data-lines]').forEach((el) => revealLines(el))
-      // the river flows down between the cards as you scroll past them (the page is never held)
-      gsap.fromTo(
-        '.stops__river',
-        { clipPath: 'inset(0% 0% 100% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          ease: 'none',
-          scrollTrigger: { trigger: '.stops__grid', start: 'top 75%', end: 'bottom 75%', scrub: 0.6 },
-        },
-      )
+      // the river flows down as you scroll past the cards (the page is never held)
+      const mm = gsap.matchMedia()
+      // two columns: one long river between them
+      mm.add('(min-width: 900px)', () => {
+        gsap.fromTo(
+          '.stops__river',
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.stops__grid',
+              start: 'top 75%',
+              end: 'bottom 75%',
+              scrub: 0.6,
+            },
+          },
+        )
+      })
+      // one column: a short bend of river from each card to the next
+      mm.add('(max-width: 899px)', () => {
+        gsap.utils.toArray<SVGSVGElement>('.stops__bend').forEach((bend) => {
+          gsap.fromTo(
+            bend.querySelector('path'),
+            { strokeDashoffset: 100 },
+            {
+              strokeDashoffset: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: bend,
+                start: 'top 88%',
+                end: 'bottom 62%',
+                scrub: 0.6,
+              },
+            },
+          )
+        })
+      })
     },
     { scope: rootRef },
   )
@@ -59,26 +87,33 @@ export default function HomeStops() {
           {river.map((stop, i) => {
             const name = stopTransition(stop.key)
             return (
-              <RiverLink
-                key={stop.key}
-                to={stop.to}
-                morph={name}
-                className="door reveal"
-                style={{ transitionDelay: `${(i % 2) * 120}ms` } as CSSProperties}
-              >
-                <div className="door__photo" data-morph={name}>
-                  <PhotoImg photo={{ ...stop.image, ...CARD_CROP[stop.key] }} lazy />
-                </div>
-                <div className="door__body">
-                  <p className="door__meta">
-                    <span>{String(i + 1).padStart(2, '0')}</span>
-                    {stop.meta}
-                  </p>
-                  <h3 className="door__title">{stop.title}</h3>
-                  <p className="door__line">{stop.line}</p>
-                  <RiverCta className="door__go">{stop.cta}</RiverCta>
-                </div>
-              </RiverLink>
+              <Fragment key={stop.key}>
+                <RiverLink
+                  to={stop.to}
+                  morph={name}
+                  className="door reveal"
+                  style={{ transitionDelay: `${(i % 2) * 120}ms` } as CSSProperties}
+                >
+                  <div className="door__photo" data-morph={name}>
+                    <PhotoImg photo={{ ...stop.image, ...CARD_CROP[stop.key] }} lazy />
+                  </div>
+                  <div className="door__body">
+                    <p className="door__meta">
+                      <span>{String(i + 1).padStart(2, '0')}</span>
+                      {stop.meta}
+                    </p>
+                    <h3 className="door__title">{stop.title}</h3>
+                    <p className="door__line">{stop.line}</p>
+                    <RiverCta className="door__go">{stop.cta}</RiverCta>
+                  </div>
+                </RiverLink>
+                {/* on phones, a bend of river leads to the next card */}
+                {i < river.length - 1 && (
+                  <svg className="stops__bend" viewBox="0 0 40 120" aria-hidden="true">
+                    <path pathLength={100} d="M20 2 C 36 22, 4 42, 20 60 S 36 98, 20 118" />
+                  </svg>
+                )}
+              </Fragment>
             )
           })}
         </div>
