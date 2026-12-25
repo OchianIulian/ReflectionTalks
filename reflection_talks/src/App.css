@@ -512,6 +512,19 @@
   margin-top: 34px;
 }
 
+/* Podcast: the newsletter in the place of the first button */
+.page-hero__signup {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-top: 34px;
+}
+
+.page-hero__signup-lead {
+  font-size: 16px;
+  color: rgba(251, 245, 236, 0.78);
+}
+
 .page-hero__note {
   margin-top: 14px;
   font-size: 14px;
@@ -915,6 +928,27 @@
   margin-top: 36px;
 }
 
+/* the P.S. under the signature: the invitation to her monthly letters */
+.letter__ps {
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: clamp(28px, 3.5vw, 36px);
+  border-top: 1px solid rgba(217, 165, 78, 0.4);
+}
+
+.letter__ps p {
+  max-width: 62ch;
+  margin-bottom: 20px;
+  font-size: 16.5px;
+  color: var(--cocoa);
+}
+
+.letter__ps-mark {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--highlight);
+}
+
 .family__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1117,6 +1151,10 @@
   .split .actions,
   .panel .actions {
     justify-content: center;
+  }
+
+  .page-hero__signup {
+    justify-items: center;
   }
 
   /* lists: centered lines with a thin gold rule between them, instead of the dash */

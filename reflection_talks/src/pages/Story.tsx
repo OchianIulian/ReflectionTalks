@@ -1,8 +1,9 @@
 import NextStop from '../components/NextStop'
 import CheckInBand from '../components/CheckInBand'
 import PageHero from '../components/PageHero'
+import NewsletterForm from '../components/NewsletterForm'
 import PhotoImg from '../components/PhotoImg'
-import { brand, images, lifepath } from '../data/content'
+import { brand, images, lifepath, newsletter } from '../data/content'
 
 export default function Story() {
   return (
@@ -45,6 +46,14 @@ export default function Story() {
                   <img src={images.signature} alt={brand.person} />
                 </div>
               </section>
+
+              {/* a letter ends with a P.S.: here, the invitation to her monthly letters */}
+              <div className="letter__ps reveal">
+                <p>
+                  <span className="letter__ps-mark">P.S.</span> {newsletter.storyNote}
+                </p>
+                <NewsletterForm />
+              </div>
             </div>
           </article>
         </div>

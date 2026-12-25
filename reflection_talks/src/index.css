@@ -346,6 +346,71 @@ html.is-locked {
   overflow: hidden;
 }
 
+/* ---------- Abonarea la newsletter: un câmp și un buton, la fel peste tot ---------- */
+
+.signup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  max-width: 470px;
+}
+
+/* the field takes the room; alone on its line, the button stretches to match */
+.signup__field {
+  flex: 10 1 220px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid rgba(156, 113, 48, 0.38);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--espresso);
+  font: inherit;
+  font-size: 16px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.signup__field::placeholder {
+  color: rgba(107, 74, 58, 0.72);
+}
+
+.signup__field:focus-visible {
+  outline: none;
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 4px rgba(217, 165, 78, 0.22);
+}
+
+.signup__button {
+  flex: 1 0 auto;
+}
+
+.signup__note {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--cocoa);
+}
+
+.dark .signup__field {
+  border-color: rgba(251, 245, 236, 0.42);
+  background: rgba(251, 245, 236, 0.06);
+  color: var(--ivory);
+}
+
+.dark .signup__field::placeholder {
+  color: rgba(251, 245, 236, 0.62);
+}
+
+.dark .signup__field:focus-visible {
+  border-color: var(--accent-light);
+}
+
+.dark .signup__note {
+  color: rgba(251, 245, 236, 0.72);
+}
+
 /* ---------- Subsolul ---------- */
 
 .footer {
@@ -354,6 +419,31 @@ html.is-locked {
   color: var(--cocoa);
   font-size: 15px;
   border-top: 1px solid rgba(156, 113, 48, 0.16);
+}
+
+/* the newsletter opens the footer, across the whole width */
+.footer__news {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 470px);
+  gap: 24px clamp(40px, 6vw, 90px);
+  align-items: center;
+  margin-bottom: clamp(48px, 6vw, 64px);
+  padding-bottom: clamp(48px, 6vw, 64px);
+  border-bottom: 1px solid rgba(156, 113, 48, 0.2);
+}
+
+.footer__news-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--espresso);
+}
+
+.footer__news-text {
+  max-width: 52ch;
+  margin-top: 10px;
+  font-size: 16px;
 }
 
 .footer__grid {
@@ -429,6 +519,10 @@ html.is-locked {
   .footer__brand,
   .footer__grid > :last-child {
     grid-column: 1 / -1;
+  }
+
+  .footer__news {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -1,6 +1,7 @@
+import NewsletterForm from '../components/NewsletterForm'
 import NextStop from '../components/NextStop'
 import PageHero from '../components/PageHero'
-import { contact, images, podcast } from '../data/content'
+import { contact, images, newsletter, podcast } from '../data/content'
 
 export default function Podcast() {
   return (
@@ -12,9 +13,12 @@ export default function Podcast() {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <div className="actions">
-          <a className="btn btn--soft" href={contact.instagram} target="_blank" rel="noreferrer">
-            Follow on Instagram for updates
+        {/* the episodes are not out yet: the newsletter brings them, Instagram stays a quiet second */}
+        <div className="page-hero__signup">
+          <p className="page-hero__signup-lead">{newsletter.podcastNote}</p>
+          <NewsletterForm />
+          <a className="link" href={contact.instagram} target="_blank" rel="noreferrer">
+            Or follow {contact.instagramHandle}
           </a>
         </div>
       </PageHero>

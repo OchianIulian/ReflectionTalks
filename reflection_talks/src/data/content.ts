@@ -140,6 +140,20 @@ export const booking = {
   },
 }
 
+// Newsletterul: același câmp de email în subsol (pe fiecare pagină), la finalul scrisorii de pe Story și pe Podcast.
+// ⚠️ Când Sabina alege serviciul (de ex. MailerLite), aici se pune adresa formularului lui și abonarea merge direct.
+// Cât timp e gol, „Sign up” deschide un email către ea, cu adresa completată, ca cererea să ajungă totuși.
+export const newsletter = {
+  action: '',
+  title: 'Monthly newsletter',
+  text: 'Stay up to date on the Monthly Themes, the PodcastTalks and the Gifts I send into the world.',
+  // ⚠️ texte noi, scrise de noi: de verificat cu Sabina
+  storyNote:
+    'Would you like to stay in touch? Once a month I share the Monthly Theme, the PodcastTalks and the Gifts I send into the world.',
+  podcastNote: 'Be the first to hear the new episodes.',
+  pending: 'Almost there: send the email that just opened, and you are on the list.',
+}
+
 export const nav = [
   { to: '/gifts', label: 'My Gifts to You' },
   { to: '/destiny', label: 'Your Next Destiny' },

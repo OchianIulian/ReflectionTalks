@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
-import { brand, contact, links, moreNav, river } from '../data/content'
+import { Link, useLocation } from 'react-router-dom'
+import { brand, contact, moreNav, newsletter, river } from '../data/content'
 import BookButton from './BookButton'
+import NewsletterForm from './NewsletterForm'
 import RiverLink from './RiverLink'
 import Spiral from './Spiral'
 
@@ -8,8 +9,24 @@ const YEAR = new Date().getFullYear()
 
 // The river ends in the morning: a light footer, with the same stops as the map.
 export default function Footer() {
+  // the home page ends on one invitation only, the free call: no newsletter there
+  const onHome = useLocation().pathname === '/'
+
   return (
     <footer className="footer" data-dock-hide="0">
+      {/* for those not ready for a call yet: the smaller step, on every page but the first */}
+      {!onHome && (
+        <div className="container">
+          <div className="footer__news" id="newsletter">
+            <div>
+              <h2 className="footer__news-title">{newsletter.title}</h2>
+              <p className="footer__news-text">{newsletter.text}</p>
+            </div>
+            <NewsletterForm />
+          </div>
+        </div>
+      )}
+
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link to="/" className="brand">
@@ -43,7 +60,6 @@ export default function Footer() {
           <a href={contact.instagram} target="_blank" rel="noreferrer">
             Instagram {contact.instagramHandle}
           </a>
-          <a href={links.newsletter}>Monthly newsletter</a>
           <a href={`mailto:${contact.bookingEmail}`}>{contact.bookingEmail}</a>
         </div>
       </div>

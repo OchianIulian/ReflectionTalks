@@ -1,7 +1,7 @@
 import BookButton from '../components/BookButton'
 import NextStop from '../components/NextStop'
 import PageHero from '../components/PageHero'
-import { contact, images, links } from '../data/content'
+import { contact, images, links, newsletter } from '../data/content'
 
 const CHANNELS = [
   {
@@ -13,9 +13,9 @@ const CHANNELS = [
   },
   {
     title: 'Newsletter',
-    text: 'Stay up to date on the Monthly Themes, the PodcastTalks and the Gifts I send into the world.',
+    text: newsletter.text,
     action: 'Sign up',
-    href: links.newsletter,
+    href: '#newsletter',
   },
   {
     title: 'Email the team',

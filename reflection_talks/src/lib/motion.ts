@@ -14,7 +14,8 @@ let lenis: Lenis | null = null
 // Smooth scroll (Lenis), in step with GSAP's ScrollTrigger. Off when the visitor asked for less motion.
 export function startSmoothScroll() {
   if (reducedMotion()) return () => {}
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 })
+  // anchors: links to #something on the page glide there, stopping below the fixed header
+  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: { offset: -90 } })
   lenis.on('scroll', ScrollTrigger.update)
   // only while developing: lets the browser checks jump to an exact place
   if (import.meta.env.DEV) (window as unknown as { __lenis?: Lenis }).__lenis = lenis
