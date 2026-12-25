@@ -157,7 +157,7 @@ export const moreNav = [
 // RÂUL — opririle de pe drum (Home, harta-meniu și „Next on the river”)
 // ---------------------------------------------------------------------------
 
-export type Stop = { key: string; to: string; title: string; line: string; meta: string; image: Photo }
+export type Stop = { key: string; to: string; title: string; line: string; meta: string; cta: string; image: Photo }
 
 export const river: Stop[] = [
   {
@@ -166,6 +166,7 @@ export const river: Stop[] = [
     title: 'My Story',
     line: 'My Lifepath, formed around three pillars: Woman, Motherhood and Creativity.',
     meta: 'Three pillars',
+    cta: 'Read my story',
     image: images.banner,
   },
   {
@@ -173,7 +174,9 @@ export const river: Stop[] = [
     to: '/gifts',
     title: 'My Gifts to You',
     line: 'Personal trajectories — from a single talk to nine weeks side by side.',
-    meta: 'From €85',
+    // no price on the home page: it comes on the Gifts page, next to what each session includes
+    meta: 'One-to-one sessions',
+    cta: 'See my gifts',
     image: images.gifts,
   },
   {
@@ -182,6 +185,7 @@ export const river: Stop[] = [
     title: 'Your Next Destiny',
     line: 'Bring your future desires and dreams to the Here and Now.',
     meta: 'Small group · 8 seats',
+    cta: 'Discover the program',
     image: images.destiny,
   },
   {
@@ -190,6 +194,7 @@ export const river: Stop[] = [
     title: 'Our Community',
     line: 'MasterTalks, live Q&A and daily inspiration with like-minded people.',
     meta: 'Free · by invitation',
+    cta: 'How to join',
     image: images.community,
   },
 ]
@@ -215,6 +220,8 @@ export const welcome = {
   answer: ['It’s like a natural pull back to your Self.', 'A sense of feeling Home, Alive and Free again.'],
   // Cum lucrează Sabina, în cuvintele ei (din „My Gifts to You”).
   ways: ['Directness', 'Honesty', 'Clarity', 'Laughter'],
+  // Continuarea frazei ei din „My Gifts to You”.
+  waysLine: 'while we deconstruct and unravel the layers to uncover your true Self, as smoothly and instantly as possible.',
   // Primul pas, din descrierea apelului gratuit.
   firstSteps: ['We get to know each other.', 'We explore where you are at.', 'We find the perfect match for you.'],
   offers: [

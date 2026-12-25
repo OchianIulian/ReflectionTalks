@@ -39,7 +39,7 @@ export default function Home() {
             ))}
           </ol>
           <div className="sunrise__cta reveal">
-            <BookButton>Book a free 20-min call</BookButton>
+            <BookButton className="btn btn--primary btn--lg">Book a free 20-min call</BookButton>
           </div>
 
           <figure className="sunrise__quote reveal">

@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { brand, images, landscape, welcome } from '../data/content'
 import { reducedMotion, revealLines } from '../lib/motion'
 import Portrait from './Portrait'
-import RiverLink from './RiverLink'
+import RiverCta from './RiverCta'
 
 const RIVER = { src: landscape.src, alt: 'A river valley at sunset', focus: '56% 62%' }
 
@@ -42,27 +42,36 @@ export default function HomeQuestions() {
       </section>
 
       <section className="answer">
-        <div className="container answer__grid">
-          <Portrait photo={images.welcome} lazy className="answer__portrait reveal" />
-          <div className="answer__body">
-            <p className="answer__label reveal">From Sabina</p>
-            <blockquote className="answer__quote" data-lines>
-              {welcome.answer.join(' ')}
-            </blockquote>
-            <p className="answer__note reveal">You are ready. For sure! See you on the inside.</p>
-            <div className="answer__ways reveal">
-              <span>What you can expect</span>
-              <ul>
-                {welcome.ways.map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
-              </ul>
+        <div className="container">
+          <div className="answer__grid">
+            <Portrait photo={images.welcome} lazy className="answer__portrait reveal" />
+            <div className="answer__body">
+              <blockquote className="answer__quote" data-lines>
+                {welcome.answer.join(' ')}
+              </blockquote>
+              <p className="answer__note reveal">You are ready. For sure! See you on the inside.</p>
             </div>
-            <div className="answer__sign reveal">
-              <img src={images.signature} alt={brand.person} />
-              <RiverLink to="/story" className="link">
-                Read my story
-              </RiverLink>
+          </div>
+
+          {/* how she works, then her signature, like the end of a letter */}
+          <div className="answer__close">
+            {/* the four pillars of working with her, on a sheet of paper framed like her photos */}
+            <div className="expect reveal">
+              <div className="expect__sheet">
+                <h3 className="expect__title">What you can expect</h3>
+                <ul className="expect__pillars">
+                  {welcome.ways.map((w, i) => (
+                    <li key={w} className="reveal" style={{ transitionDelay: `${200 + i * 110}ms` }}>
+                      {w}
+                    </li>
+                  ))}
+                </ul>
+                <p className="expect__line reveal">… {welcome.waysLine}</p>
+              </div>
+            </div>
+            <img className="answer__signature reveal" src={images.signature} alt={brand.person} />
+            <div className="reveal">
+              <RiverCta to="/story">Read my story</RiverCta>
             </div>
           </div>
         </div>

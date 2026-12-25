@@ -4,6 +4,7 @@ import { river } from '../data/content'
 import { gsap, reducedMotion, revealLines } from '../lib/motion'
 import { stopTransition } from '../lib/useRiverNavigate'
 import PhotoImg from './PhotoImg'
+import RiverCta from './RiverCta'
 import RiverLink from './RiverLink'
 
 // In the wide cards the photos are cropped as a landscape: these keep each face in the frame.
@@ -75,12 +76,7 @@ export default function HomeStops() {
                   </p>
                   <h3 className="door__title">{stop.title}</h3>
                   <p className="door__line">{stop.line}</p>
-                  <span className="door__go">
-                    Follow this path
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12h13M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
+                  <RiverCta className="door__go">{stop.cta}</RiverCta>
                 </div>
               </RiverLink>
             )

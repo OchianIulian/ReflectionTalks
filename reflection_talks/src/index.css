@@ -18,6 +18,7 @@
   --cocoa: #6b4a3a; /* text secundar */
   --gold: #d9a54e; /* linii și pictograme */
   --gold-deep: #9c7130;
+  --highlight: #9a4d36; /* rosewood: cuvintele evidențiate pe deschis (varianta B era #80506f) */
   --cream: #f5e6cf; /* butoane pe închis */
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -149,6 +150,11 @@ p {
   min-height: 42px;
   padding: 0 20px;
   font-size: 14px;
+}
+.btn--lg {
+  min-height: 64px;
+  padding: 0 42px;
+  font-size: 17px;
 }
 
 .btn--primary {
@@ -386,6 +392,7 @@ html.is-locked {
   background: none;
   color: inherit;
   font: inherit;
+  text-align: left;
   text-decoration: none;
   cursor: pointer;
   transition: color 0.3s;
