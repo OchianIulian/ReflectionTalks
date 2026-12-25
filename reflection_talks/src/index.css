@@ -418,10 +418,11 @@ html.is-locked {
 
 @media (max-width: 960px) {
   .footer__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .footer__brand {
+  .footer__brand,
+  .footer__grid > :last-child {
     grid-column: 1 / -1;
   }
 }

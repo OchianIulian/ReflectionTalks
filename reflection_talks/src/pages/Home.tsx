@@ -38,7 +38,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <div className="sunrise__cta reveal">
+          <div className="sunrise__cta reveal" data-dock-hide="0">
             <BookButton className="btn btn--primary btn--lg">Book a free 20-min call</BookButton>
           </div>
 

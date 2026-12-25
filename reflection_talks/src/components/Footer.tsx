@@ -9,7 +9,7 @@ const YEAR = new Date().getFullYear()
 // The river ends in the morning: a light footer, with the same stops as the map.
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" data-dock-hide="0">
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link to="/" className="brand">

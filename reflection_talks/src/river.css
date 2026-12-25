@@ -1083,14 +1083,32 @@
     grid-template-columns: 1fr;
   }
 
-  .asks__photo,
+  /* the photo beside the questions repeats the first screen once they are stacked */
+  .asks__photo {
+    display: none;
+  }
+
+  /* Sabina's answer in one centered column, like the sheet below it */
   .answer__portrait {
+    order: 0;
+    justify-self: center;
     width: min(78%, 360px);
   }
 
-  .answer__portrait {
-    order: 0;
-    justify-self: start;
+  .answer__body {
+    text-align: center;
+  }
+
+  /* the floating button steps aside on the first screen, by the big booking button and over the footer */
+  .dock.is-tucked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(16px);
+    transition:
+      opacity 0.3s,
+      transform 0.4s var(--ease),
+      visibility 0s 0.4s;
   }
 
   .stops__grid {
@@ -1107,9 +1125,22 @@
     display: block;
     justify-self: center;
     width: 40px;
-    height: 110px;
-    margin: 22px 0 26px;
+    height: 76px;
+    margin: 14px 0 18px;
     overflow: visible;
+  }
+
+  /* shorter cards, so the four stops take less scrolling */
+  .door__photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .door__body {
+    padding-top: 22px;
+  }
+
+  .door__go {
+    margin-top: 18px;
   }
 
   .door:nth-of-type(even) {
@@ -1153,17 +1184,12 @@
     font-size: 20px;
   }
 
-  .sunrise {
-    text-align: left;
-  }
-
-  .sunrise__sun {
-    margin-left: 0;
-  }
-
+  /* the steps stay a list, set in the middle like the rest of the section */
   .sunrise__steps {
     grid-template-columns: 1fr;
     gap: 22px;
+    width: fit-content;
+    max-width: 100%;
   }
 
   .sunrise__steps::before {
@@ -1180,10 +1206,6 @@
     justify-items: start;
     align-items: center;
     text-align: left;
-  }
-
-  .sunrise__quote .divider {
-    margin-left: 0;
   }
 
   .next__card {

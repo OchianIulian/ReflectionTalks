@@ -68,7 +68,7 @@ export default function HeroLandscape({ next, children }: HeroLandscapeProps) {
   const vars = { '--focus': landscape.focus, '--focus-m': landscape.mobileFocus } as CSSProperties
 
   return (
-    <section ref={rootRef} className={`hero ${ready ? 'is-ready' : ''}`} style={vars} data-tone="dark">
+    <section ref={rootRef} className={`hero ${ready ? 'is-ready' : ''}`} style={vars} data-tone="dark" data-dock-hide="0.25">
       <div className="hero__media" aria-hidden="true">
         <img
           src={landscape.src}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 import { booking, contact, links, mailto, welcome } from '../data/content'
 import { useToneAt } from '../hooks/useToneAt'
 import { lockScroll } from '../lib/motion'
@@ -44,11 +45,41 @@ function flowFor({ kind, plan }: BookingRequest): Flow {
   }
 }
 
+// True while an element marked data-dock-hide is on screen: the first screen of the home page,
+// the big booking button, the footer. The value is how much of it must show (0 = any part).
+function useDockTucked() {
+  const { pathname } = useLocation()
+  const [tucked, setTucked] = useState(false)
+  useEffect(() => {
+    const marked = document.querySelectorAll<HTMLElement>('[data-dock-hide]')
+    const showing = new Set<Element>()
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const min = Number((entry.target as HTMLElement).dataset.dockHide) || 0
+          if (entry.isIntersecting && entry.intersectionRatio > min) showing.add(entry.target)
+          else showing.delete(entry.target)
+        }
+        setTucked(showing.size > 0)
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1] },
+    )
+    marked.forEach((el) => io.observe(el))
+    return () => {
+      io.disconnect()
+      setTucked(false)
+    }
+  }, [pathname])
+  return tucked
+}
+
 // One booking window for the whole site, and a quiet button that is always there.
 export default function BookingProvider({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [request, setRequest] = useState<BookingRequest | null>(null)
   const dockTone = useToneAt('bottom')
+  // on phones the button steps aside where it would cover the page or repeat a booking button
+  const dockTucked = useDockTucked()
 
   const open = useCallback((next: BookingRequest) => setRequest(next), [])
   const api = useMemo(() => ({ open }), [open])
@@ -75,7 +106,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
 
       <button
         type="button"
-        className={`dock ${dockTone === 'dark' ? 'dock--dark' : ''} ${request ? 'is-hidden' : ''}`}
+        className={`dock ${dockTone === 'dark' ? 'dock--dark' : ''} ${request ? 'is-hidden' : ''} ${dockTucked ? 'is-tucked' : ''}`}
         onClick={() => open({ kind: 'call' })}
       >
         <span className="dock__dot" aria-hidden="true" />
