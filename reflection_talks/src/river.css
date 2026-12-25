@@ -1208,8 +1208,32 @@
     text-align: left;
   }
 
+  /* the next stop in the middle: the photo above, the words below */
   .next__card {
-    grid-template-columns: 110px 1fr;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .next__portrait,
+  .next__thumb {
+    width: 150px;
+  }
+
+  .next__label {
+    justify-content: center;
+  }
+
+  .next__label::before {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .next__line {
+    margin-inline: auto;
   }
 
   .dock {

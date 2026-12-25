@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react'
 import BookButton from './BookButton'
 
 type CheckInBandProps = {
-  title?: string
+  title?: ReactNode
   text?: string
   tone?: 'ivory' | 'blush'
 }
@@ -15,7 +16,7 @@ export default function CheckInBand({
   return (
     <section className={`section ${tone === 'blush' ? 'section--blush' : ''}`}>
       <div className="container">
-        <div className="cta-box reveal">
+        <div className="cta-box reveal" data-dock-hide="0">
           <div>
             <h2 className="h2">{title}</h2>
             <p>{text}</p>

@@ -41,7 +41,7 @@ export default function Community() {
               ))}
             </ul>
           </div>
-          <div className="reveal" style={{ transitionDelay: '100ms' }}>
+          <div className="reveal" style={{ transitionDelay: '100ms' }} data-dock-hide="0">
             <h2 className="h3">How to join</h2>
             <ol className="steps">
               {community.join.map((step) => (

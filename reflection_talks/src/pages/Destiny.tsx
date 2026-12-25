@@ -36,7 +36,7 @@ export default function Destiny() {
               </li>
             ))}
           </ul>
-          <div className="reveal">
+          <div className="gains-wrap reveal">
             <h2 className="h2">What you will gain</h2>
             <ul className="gains">
               {destiny.expect.map((item) => (
@@ -75,7 +75,7 @@ export default function Destiny() {
       {/* for whom, and one button */}
       <section className="section">
         <div className="container">
-          <article className="panel dark reveal">
+          <article className="panel dark reveal" data-dock-hide="0">
             <img className="panel__bg" src={landscape.small} alt="" loading="lazy" aria-hidden="true" />
             <div className="panel__grid">
               <div>

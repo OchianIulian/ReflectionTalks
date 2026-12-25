@@ -37,7 +37,7 @@ export default function Contact() {
       </PageHero>
 
       <section className="section">
-        <div className="container channels">
+        <div className="container channels" data-dock-hide="0">
           {CHANNELS.map((c, i) => (
             <article key={c.title} className="channel reveal" style={{ transitionDelay: `${i * 90}ms` }}>
               <h2>{c.title}</h2>

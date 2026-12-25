@@ -625,6 +625,21 @@
   font-weight: 600;
 }
 
+/* „For whom” pe Gifts: un singur bloc scurt, la mijloc */
+.for-whom {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.for-whom .h3 + .prose {
+  margin-top: 14px;
+}
+
+.for-whom .prose p {
+  margin-inline: auto;
+}
+
 /* ---------- Două coloane ---------- */
 
 .split {
@@ -836,45 +851,76 @@
   color: var(--gold-deep);
 }
 
-/* ---------- My Story: cei trei piloni ---------- */
+/* ---------- My Story: povestea ei, ca o scrisoare ---------- */
 
-.pillars {
-  display: grid;
-  gap: clamp(48px, 6vw, 80px);
+/* o singură foaie de hârtie, cu aceeași ramă aurie decalată ca pozele */
+.letter {
+  position: relative;
+  width: min(100% - 18px, 820px);
+  margin: 0 auto;
 }
 
-.pillar {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.6fr) 1fr;
-  gap: clamp(28px, 5vw, 80px);
-  padding-top: clamp(36px, 4vw, 52px);
-  border-top: 1px solid rgba(156, 113, 48, 0.25);
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1px solid rgba(217, 165, 78, 0.55);
 }
 
-.pillar__number {
+.letter__sheet {
+  position: relative;
+  padding: clamp(52px, 6vw, 88px) clamp(24px, 7vw, 96px) clamp(48px, 5.5vw, 80px);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.letter__greeting {
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  color: var(--highlight);
+}
+
+/* fiecare pilon se deschide ca un capitol: o linie scurtă, numărul și titlul la mijloc */
+.letter__part {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.letter__part::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 auto clamp(36px, 4.5vw, 52px);
+  background: rgba(217, 165, 78, 0.7);
+}
+
+.letter__number {
   display: block;
   font-family: var(--font-display);
   font-size: 22px;
+  text-align: center;
   color: var(--gold-deep);
 }
 
-.pillar h2 {
-  margin-top: 6px;
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1;
+.letter__title {
+  margin: 4px 0 24px;
+  font-size: clamp(34px, 3.6vw, 46px);
+  line-height: 1.05;
+  text-align: center;
 }
 
-.family {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: clamp(40px, 6vw, 90px);
-  align-items: center;
+.letter .sign {
+  margin-top: 36px;
 }
 
 .family__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  max-width: 980px;
+  margin: 0 auto;
 }
 
 .family__item {
@@ -1013,8 +1059,6 @@
   .welcome__grid,
   .page-hero__grid,
   .panel__grid,
-  .pillar,
-  .family,
   .channels {
     grid-template-columns: 1fr;
   }
@@ -1027,22 +1071,163 @@
     width: min(100%, 420px);
   }
 
-  .page-hero .portrait {
-    order: -1;
-    width: min(78%, 360px);
+  /* once stacked, the inner pages read in one centered column, like the home page */
+  .page-hero {
+    padding-top: calc(var(--header-h) + 28px);
   }
 
+  /* a smaller, square photo, so the title and the first words fit on the first screen */
+  .page-hero .portrait {
+    order: -1;
+    justify-self: center;
+    width: min(66%, 300px);
+    aspect-ratio: 1;
+  }
+
+  .page-hero__copy,
+  .section-head,
+  .split,
+  .plan,
+  .panel,
+  .cta-box,
+  .channel,
+  .episode {
+    text-align: center;
+  }
+
+  .section-head {
+    margin-inline: auto;
+  }
+
+  /* titles break into even lines, not one word left alone */
+  .page-hero__title,
+  .h2,
+  .h3,
+  .plan h3,
+  .episode h3 {
+    text-wrap: balance;
+  }
+
+  .prose p,
+  .cta-box p {
+    margin-inline: auto;
+  }
+
+  .page-hero__copy .actions,
+  .split .actions,
+  .panel .actions {
+    justify-content: center;
+  }
+
+  /* lists: centered lines with a thin gold rule between them, instead of the dash */
+  .list li {
+    padding: 10px 0;
+  }
+
+  .list li::before {
+    display: none;
+  }
+
+  .list li + li {
+    border-top: 1px solid rgba(156, 113, 48, 0.18);
+  }
+
+  .dark .list li + li {
+    border-color: rgba(217, 165, 78, 0.22);
+  }
+
+  .plan__price {
+    justify-content: center;
+  }
+
+  .plan__badge {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .panel__price {
+    justify-items: center;
+  }
+
+  /* Destiny: the four facts in two rows */
   .facts {
     grid-template-columns: 1fr 1fr;
   }
 
-  .facts li:nth-child(3) {
-    padding-left: 0;
+  .facts li,
+  .facts li + li {
+    padding: 20px 12px;
     border-left: 0;
+    text-align: center;
+  }
+
+  .facts li:nth-child(even) {
+    border-left: 1px solid rgba(156, 113, 48, 0.2);
   }
 
   .facts li:nth-child(n + 3) {
     border-top: 1px solid rgba(156, 113, 48, 0.2);
+  }
+
+  /* what you will gain: the icon above its words, two by two */
+  .gains-wrap {
+    text-align: center;
+  }
+
+  .gains {
+    column-gap: 0;
+  }
+
+  .gains li {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 20px 10px;
+    font-size: 15.5px;
+  }
+
+  .gains li:nth-child(even) {
+    border-left: 1px solid rgba(156, 113, 48, 0.16);
+  }
+
+  /* an odd last one takes the whole row, in the middle */
+  .gains li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Community: the steps stay a list, set in the middle, as on the home page */
+  .steps {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .steps li {
+    align-items: center;
+  }
+
+  .cta-box {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .channel {
+    align-items: center;
+  }
+
+  .channel .link {
+    align-self: center;
+  }
+
+  .episode {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    justify-items: center;
+  }
+
+  .episode__tag {
+    display: none;
   }
 }
 
@@ -1073,39 +1258,41 @@
     font-size: clamp(46px, 12vw, 60px);
   }
 
-  .gains,
   .list--columns {
     grid-template-columns: 1fr;
   }
 
-  .facts {
-    grid-template-columns: 1fr;
+  /* the topics: short centered lines, lighter than the lists in the cards */
+  .list--flow {
+    gap: 9px;
   }
 
-  .facts li,
-  .facts li + li {
-    padding: 16px 0;
-    border-left: 0;
+  .list--flow li {
+    padding: 0;
   }
 
-  .facts li + li {
-    border-top: 1px solid rgba(156, 113, 48, 0.2);
-  }
-
-  .cta-box {
-    grid-template-columns: 1fr;
+  .list--flow li + li {
+    border-top: 0;
   }
 
   .plans {
     gap: 30px;
   }
 
-  .episode {
-    grid-template-columns: 56px 1fr;
+  .letter {
+    width: calc(100% - 12px);
   }
 
-  .episode__tag {
-    display: none;
+  .letter::before {
+    inset: 12px -12px -12px 12px;
+  }
+
+  .letter__sheet {
+    padding: 40px 22px 44px;
+  }
+
+  .letter .prose p {
+    font-size: 17px;
   }
 
   .family__grid {

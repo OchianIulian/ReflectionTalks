@@ -7,31 +7,51 @@ import { brand, images, lifepath } from '../data/content'
 export default function Story() {
   return (
     <>
-      <PageHero title="My Lifepath" image={images.banner}>
-        <p className="hook">{lifepath.greeting}</p>
-        <p className="lead">{lifepath.intro}</p>
-      </PageHero>
+      <PageHero title="My Lifepath" image={images.banner} />
 
+      {/* Her story as she wrote it: a letter, from "Hey Sweet Friends" to "Lots of Love", on one framed sheet */}
       <section className="section">
-        <div className="container pillars">
-          {lifepath.pillars.map((pillar) => (
-            <article key={pillar.title} className="pillar reveal">
-              <div>
-                <span className="pillar__number">{pillar.number}</span>
-                <h2>{pillar.title}</h2>
+        <div className="container">
+          <article className="letter">
+            <div className="letter__sheet">
+              <div className="reveal">
+                <p className="letter__greeting">{lifepath.greeting}</p>
+                <div className="prose">
+                  <p>{lifepath.intro}</p>
+                </div>
               </div>
-              <div className="prose">
-                {pillar.text.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-            </article>
-          ))}
+
+              {lifepath.pillars.map((pillar) => (
+                <section key={pillar.title} className="letter__part reveal">
+                  <span className="letter__number">{pillar.number}</span>
+                  <h2 className="letter__title">{pillar.title}</h2>
+                  <div className="prose">
+                    {pillar.text.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </section>
+              ))}
+
+              <section className="letter__part reveal">
+                <h2 className="letter__title">As it’s meant to be</h2>
+                <div className="prose">
+                  {lifepath.closing.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                <div className="sign">
+                  <span>Lots of Love,</span>
+                  <img src={images.signature} alt={brand.person} />
+                </div>
+              </section>
+            </div>
+          </article>
         </div>
       </section>
 
       <section className="section section--blush">
-        <div className="container family">
+        <div className="container">
           <div className="family__grid">
             {images.family.map((img, i) => (
               <figure
@@ -42,18 +62,6 @@ export default function Story() {
                 <PhotoImg photo={img} lazy />
               </figure>
             ))}
-          </div>
-          <div className="reveal">
-            <h2 className="h2">As it’s meant to be</h2>
-            <div className="prose" style={{ marginTop: 22 }}>
-              {lifepath.closing.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <div className="sign">
-              <span>Lots of Love,</span>
-              <img src={images.signature} alt={brand.person} />
-            </div>
           </div>
         </div>
       </section>

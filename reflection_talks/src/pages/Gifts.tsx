@@ -67,20 +67,11 @@ export default function Gifts() {
       </section>
 
       <section className="section section--blush">
-        <div className="container split">
-          <div className="reveal">
+        <div className="container">
+          <div className="for-whom reveal">
             <h2 className="h3">For whom</h2>
             <div className="prose">
               <p>{gifts.forWhom}</p>
-            </div>
-          </div>
-          <div className="reveal" style={{ transitionDelay: '100ms' }}>
-            <h2 className="h3">The free 20-minute call</h2>
-            <div className="prose">
-              <p>{gifts.checkIn}</p>
-            </div>
-            <div className="actions">
-              <BookButton className="btn btn--primary">Book a free call</BookButton>
             </div>
           </div>
         </div>
@@ -95,7 +86,7 @@ export default function Gifts() {
           <div className="split split--wide">
             <div className="split__col reveal">
               <h3 className="h3">Topics</h3>
-              <ul className="list list--columns">
+              <ul className="list list--columns list--flow">
                 {gifts.topics.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
@@ -103,7 +94,7 @@ export default function Gifts() {
             </div>
             <div className="split__col reveal" style={{ transitionDelay: '100ms' }}>
               <h3 className="h3">How we work</h3>
-              <ul className="list">
+              <ul className="list list--flow">
                 {gifts.forms.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
@@ -113,7 +104,15 @@ export default function Gifts() {
         </div>
       </section>
 
-      <CheckInBand tone="blush" />
+      <CheckInBand
+        tone="blush"
+        title={
+          <>
+            The free <span className="nowrap">20-minute</span> call
+          </>
+        }
+        text={gifts.checkIn}
+      />
       <NextStop />
     </>
   )

@@ -233,6 +233,11 @@ p {
   opacity: 1;
 }
 
+/* keeps a few words together, e.g. „20-minute” */
+.nowrap {
+  white-space: nowrap;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
