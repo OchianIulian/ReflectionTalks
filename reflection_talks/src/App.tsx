@@ -14,23 +14,17 @@ import Community from './pages/Community'
 import Podcast from './pages/Podcast'
 import Contact from './pages/Contact'
 import Story from './pages/Story'
-
-const TITLES: Record<string, string> = {
-  '/': 'ReflectionTalks — Return to your natural Self',
-  '/gifts': 'My Gifts to You — ReflectionTalks',
-  '/destiny': 'Your Next Destiny Program — ReflectionTalks',
-  '/community': 'Our Community — ReflectionTalks',
-  '/story': 'My Story — ReflectionTalks',
-  '/podcast': 'My PodcastTalks — ReflectionTalks',
-  '/contact': 'Get in Touch — ReflectionTalks',
-}
+import LangHint from './components/LangHint'
+import { meta } from './data/content'
+import { markAlternates } from './lib/lang'
 
 function RouteEffects() {
   const { pathname, hash } = useLocation()
 
   // A layout effect, so the new page is already at the top when the river transition takes its picture.
   useLayoutEffect(() => {
-    document.title = TITLES[pathname] ?? TITLES['/']
+    document.title = meta.titles[pathname] ?? meta.titles['/']
+    markAlternates(meta.titles[pathname] ? pathname : '/')
 
     if (hash) {
       const el = document.getElementById(hash.slice(1))
@@ -125,6 +119,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <LangHint />
     </BookingProvider>
   )
 }

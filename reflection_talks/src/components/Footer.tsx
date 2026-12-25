@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
-import { brand, contact, moreNav, newsletter, river } from '../data/content'
+import { brand, contact, moreNav, newsletter, river, ui } from '../data/content'
 import BookButton from './BookButton'
+import LangSwitch from './LangSwitch'
 import NewsletterForm from './NewsletterForm'
 import RiverLink from './RiverLink'
 import Spiral from './Spiral'
@@ -33,11 +34,11 @@ export default function Footer() {
             <Spiral />
             {brand.name}
           </Link>
-          <p className="footer__quote">Return to your natural Self.</p>
+          <p className="footer__quote">{ui.footer.quote}</p>
         </div>
 
-        <nav className="footer__col" aria-label="The river">
-          <h2 className="footer__title">The river</h2>
+        <nav className="footer__col" aria-label={ui.theRiver}>
+          <h2 className="footer__title">{ui.theRiver}</h2>
           {river.map((stop) => (
             <RiverLink key={stop.to} to={stop.to}>
               {stop.title}
@@ -45,18 +46,18 @@ export default function Footer() {
           ))}
         </nav>
 
-        <nav className="footer__col" aria-label="More pages">
-          <h2 className="footer__title">More</h2>
+        <nav className="footer__col" aria-label={ui.footer.moreLabel}>
+          <h2 className="footer__title">{ui.footer.more}</h2>
           {moreNav.map((link) => (
             <Link key={link.to} to={link.to}>
               {link.label}
             </Link>
           ))}
-          <BookButton className="footer__book">Book a free call</BookButton>
+          <BookButton className="footer__book">{ui.bookCall}</BookButton>
         </nav>
 
         <div className="footer__col">
-          <h2 className="footer__title">Stay connected</h2>
+          <h2 className="footer__title">{ui.footer.stay}</h2>
           <a href={contact.instagram} target="_blank" rel="noreferrer">
             Instagram {contact.instagramHandle}
           </a>
@@ -68,7 +69,8 @@ export default function Footer() {
         <span>
           © {YEAR} {brand.name} · {brand.person}
         </span>
-        <span>Forever connected ♡</span>
+        <LangSwitch className="footer__lang" />
+        <span>{ui.footer.bottom}</span>
       </div>
     </footer>
   )

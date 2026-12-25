@@ -1,7 +1,7 @@
 // First screen of Home: one wide landscape and an invitation to come in.
 // No buttons and no portrait here: it only opens the door, the arrow leads down.
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { landscape } from '../data/content'
+import { landscape, welcome } from '../data/content'
 import { scrollToElement } from '../lib/motion'
 
 type HeroLandscapeProps = {
@@ -91,7 +91,7 @@ export default function HeroLandscape({ next, children }: HeroLandscapeProps) {
       </div>
 
       <a className="hero__next" href={`#${next}`} onClick={goNext}>
-        <span>Step inside</span>
+        <span>{welcome.stepInside}</span>
         <svg viewBox="0 0 24 44" aria-hidden="true">
           <path d="M12 2v38M5 33l7 7 7-7" />
         </svg>

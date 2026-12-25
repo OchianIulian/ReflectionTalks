@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { landscape, river } from '../data/content'
+import { landscape, river, ui } from '../data/content'
 import { stopTransition } from '../lib/useRiverNavigate'
 import Portrait from './Portrait'
 import RiverLink from './RiverLink'
@@ -19,8 +19,8 @@ export default function NextStop() {
               <img src={landscape.small} alt="" />
             </div>
             <div>
-              <p className="next__label">Back to the beginning</p>
-              <p className="next__title">Return to your natural Self</p>
+              <p className="next__label">{ui.next.backLabel}</p>
+              <p className="next__title">{ui.next.backTitle}</p>
             </div>
           </RiverLink>
         </div>
@@ -34,7 +34,7 @@ export default function NextStop() {
         <RiverLink to={next.to} morph={stopTransition(next.key)} className="next__card">
           <Portrait photo={next.image} lazy className="next__portrait" morph={stopTransition(next.key)} />
           <div>
-            <p className="next__label">Next on the river</p>
+            <p className="next__label">{ui.next.label}</p>
             <p className="next__title">{next.title}</p>
             <p className="next__line">{next.line}</p>
           </div>

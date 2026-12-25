@@ -1,6 +1,6 @@
 import { useGSAP } from '@gsap/react'
 import { Fragment, useRef, type CSSProperties } from 'react'
-import { river } from '../data/content'
+import { river, welcome } from '../data/content'
 import { gsap, reducedMotion, revealLines } from '../lib/motion'
 import { stopTransition } from '../lib/useRiverNavigate'
 import PhotoImg from './PhotoImg'
@@ -71,9 +71,9 @@ export default function HomeStops() {
       <div className="container">
         <header className="stops__head">
           <h2 className="h2" data-lines>
-            Where would you like to begin?
+            {welcome.stopsTitle}
           </h2>
-          <p className="lead reveal">Follow the river, and stop wherever you feel the pull.</p>
+          <p className="lead reveal">{welcome.stopsLead}</p>
         </header>
 
         <div className="stops__grid">

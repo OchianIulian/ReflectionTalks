@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { brand, contact, images, landscape, moreNav, river, type Photo } from '../data/content'
+import { brand, contact, images, landscape, moreNav, river, ui, type Photo } from '../data/content'
 import { lockScroll } from '../lib/motion'
+import LangSwitch from './LangSwitch'
 import PhotoImg from './PhotoImg'
 import RiverLink from './RiverLink'
 import Spiral from './Spiral'
@@ -12,10 +13,8 @@ type MapProps = { open: boolean; onClose: () => void }
 const home = {
   key: 'home',
   to: '/',
-  title: 'The beginning',
-  line: 'Return to your natural Self.',
-  meta: 'Home',
-  image: { src: landscape.small, alt: 'A river valley at sunset', focus: '50% 62%' } as Photo,
+  ...ui.beginning,
+  image: { src: landscape.small, alt: landscape.alt, focus: '50% 62%' } as Photo,
 }
 const places = [home, ...river]
 
@@ -77,7 +76,7 @@ export default function RiverMap({ open, onClose }: MapProps) {
     <dialog
       ref={ref}
       className="map dark"
-      aria-label="The river: all pages"
+      aria-label={ui.mapLabel}
       data-lenis-prevent
       onClose={() => {
         lockScroll(false)
@@ -88,12 +87,13 @@ export default function RiverMap({ open, onClose }: MapProps) {
       <img className="map__bg" src={landscape.small} alt="" aria-hidden="true" />
 
       <div className="container map__bar">
-        <Link to="/" className="brand" aria-label={`${brand.name} — home`} onClick={closeIfHere('/')}>
+        <Link to="/" className="brand" aria-label={`${brand.name} — ${ui.home}`} onClick={closeIfHere('/')}>
           <Spiral />
           {brand.name}
         </Link>
+        <LangSwitch className="map__lang" />
         <button type="button" className="map__close" onClick={() => ref.current?.close()}>
-          Close
+          {ui.close}
           <span className="map__x" aria-hidden="true">
             <span />
             <span />
@@ -102,7 +102,7 @@ export default function RiverMap({ open, onClose }: MapProps) {
       </div>
 
       <div className="container map__body">
-        <nav className="map__river" aria-label="Pages">
+        <nav className="map__river" aria-label={ui.pages}>
           <svg className="map__line" width="56" height={height} viewBox={`0 0 56 ${height || 1}`} aria-hidden="true">
             {height > 0 && <path d={riverPath(height)} pathLength={1} />}
           </svg>
@@ -123,9 +123,7 @@ export default function RiverMap({ open, onClose }: MapProps) {
                   onMouseLeave={() => setFocus(null)}
                 >
                   <span className="map__title">{place.title}</span>
-                  <span className="map__meta">
-                    {place.key === current ? 'You are here' : place.meta}
-                  </span>
+                  <span className="map__meta">{place.key === current ? ui.youAreHere : place.meta}</span>
                 </RiverLink>
               </li>
             ))}
@@ -153,6 +151,8 @@ export default function RiverMap({ open, onClose }: MapProps) {
         <a href={contact.instagram} target="_blank" rel="noreferrer">
           Instagram
         </a>
+        {/* on the narrowest phones the bar above has no room for it */}
+        <LangSwitch className="map__lang-low" />
         <span className="map__sign">
           <img src={images.signature} alt={brand.person} />
         </span>

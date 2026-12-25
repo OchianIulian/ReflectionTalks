@@ -6,7 +6,7 @@ import { contact, images, newsletter, podcast } from '../data/content'
 export default function Podcast() {
   return (
     <>
-      <PageHero title="My PodcastTalks" image={images.podcast}>
+      <PageHero title={podcast.title} image={images.podcast}>
         <p className="hook">{podcast.lead}</p>
         <div className="prose">
           {podcast.body.map((p) => (
@@ -18,7 +18,7 @@ export default function Podcast() {
           <p className="page-hero__signup-lead">{newsletter.podcastNote}</p>
           <NewsletterForm />
           <a className="link" href={contact.instagram} target="_blank" rel="noreferrer">
-            Or follow {contact.instagramHandle}
+            {podcast.orFollow(contact.instagramHandle)}
           </a>
         </div>
       </PageHero>
@@ -26,8 +26,8 @@ export default function Podcast() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
-            <h2 className="h2">Coming soon</h2>
-            <p className="lead">The first episodes are on their way.</p>
+            <h2 className="h2">{podcast.soonTitle}</h2>
+            <p className="lead">{podcast.soonLead}</p>
           </div>
           <ol className="episodes">
             {podcast.episodes.map((ep, i) => (
@@ -37,7 +37,7 @@ export default function Podcast() {
                   <h3>{ep.title}</h3>
                   <p>{ep.subtitle}</p>
                 </div>
-                <span className="episode__tag">Soon</span>
+                <span className="episode__tag">{podcast.soonTag}</span>
               </li>
             ))}
           </ol>

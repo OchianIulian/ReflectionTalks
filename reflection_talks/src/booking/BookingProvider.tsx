@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import { booking, contact, links, mailto, welcome } from '../data/content'
+import { booking, contact, destiny, links, mailto, ui, welcome } from '../data/content'
 import { useToneAt } from '../hooks/useToneAt'
 import { lockScroll } from '../lib/motion'
 import { BookingContext, type BookingRequest } from './context'
@@ -22,8 +22,8 @@ function tallyUrl(id: string, plan?: string) {
 function flowFor({ kind, plan }: BookingRequest): Flow {
   if (kind === 'destiny') {
     return {
-      title: 'Reserve your seat',
-      text: 'Your Next Destiny · a small group of 8 people.',
+      title: ui.booking.destinyTitle,
+      text: ui.booking.destinyText(destiny.seats),
       embed: booking.tally.destiny ? tallyUrl(booking.tally.destiny) : null,
       email: links.destiny,
     }
@@ -31,14 +31,14 @@ function flowFor({ kind, plan }: BookingRequest): Flow {
   if (kind === 'gifts' && plan) {
     return {
       title: plan,
-      text: 'One of my 1:1 trajectories. Tell me a little about you, and we choose a moment together.',
+      text: ui.booking.giftsText,
       embed: booking.tally.gifts ? tallyUrl(booking.tally.gifts, plan) : null,
       email: mailto(contact.bookingEmail, plan),
     }
   }
   return {
-    title: 'Your free 20-minute call',
-    text: 'Twenty minutes, free of charge, just the two of us.',
+    title: ui.booking.callTitle,
+    text: ui.booking.callText,
     steps: welcome.firstSteps,
     embed: booking.calendly ? calendlyUrl(booking.calendly) : null,
     email: links.checkIn,
@@ -110,7 +110,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
         onClick={() => open({ kind: 'call' })}
       >
         <span className="dock__dot" aria-hidden="true" />
-        Book a free call
+        {ui.bookCall}
       </button>
 
       <dialog
@@ -128,7 +128,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="booking__close"
-              aria-label="Close"
+              aria-label={ui.close}
               onClick={() => dialogRef.current?.close()}
             >
               <span />
@@ -150,16 +150,13 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
                     ))}
                   </ol>
                 )}
-                <p>
-                  Online booking opens very soon. Until then, send a short email and we will find a
-                  moment together.
-                </p>
+                <p>{ui.booking.soon}</p>
                 <div className="actions">
                   <a className="btn btn--primary" href={flow.email}>
-                    Write an email
+                    {ui.booking.email}
                   </a>
                   <a className="link" href={contact.instagram} target="_blank" rel="noreferrer">
-                    Or a message on Instagram
+                    {ui.booking.instagram}
                   </a>
                 </div>
               </div>

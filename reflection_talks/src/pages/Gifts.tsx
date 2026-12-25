@@ -2,12 +2,12 @@ import BookButton from '../components/BookButton'
 import NextStop from '../components/NextStop'
 import CheckInBand from '../components/CheckInBand'
 import PageHero from '../components/PageHero'
-import { gifts, images } from '../data/content'
+import { gifts, images, ui } from '../data/content'
 
 export default function Gifts() {
   return (
     <>
-      <PageHero title="My Gifts to You" image={images.gifts}>
+      <PageHero title={gifts.title} image={images.gifts}>
         <p className="hook">{gifts.lead}</p>
         <div className="prose">
           {gifts.body.map((p) => (
@@ -15,9 +15,9 @@ export default function Gifts() {
           ))}
         </div>
         <div className="actions">
-          <BookButton className="btn btn--primary">Book a free 20-min call</BookButton>
+          <BookButton className="btn btn--primary">{ui.bookCallLong}</BookButton>
           <a className="link" href="#trajectories">
-            See the three trajectories
+            {gifts.seeTrajectories}
           </a>
         </div>
       </PageHero>
@@ -26,7 +26,7 @@ export default function Gifts() {
       <section className="section" id="trajectories">
         <div className="container">
           <div className="section-head reveal">
-            <h2 className="h2">Three trajectories</h2>
+            <h2 className="h2">{gifts.trajectoriesTitle}</h2>
             <p className="lead">{gifts.trajectoriesIntro}</p>
           </div>
           <div className="plans">
@@ -38,7 +38,7 @@ export default function Gifts() {
               >
                 {plan.featured && (
                   <span className="plan__badge">
-                    Launch offer −{Math.round((1 - plan.launchPrice / plan.price) * 100)}%
+                    {gifts.launchOffer(Math.round((1 - plan.launchPrice / plan.price) * 100))}
                   </span>
                 )}
                 <h3>{plan.title}</h3>
@@ -58,7 +58,7 @@ export default function Gifts() {
                   plan={plan.title}
                   className={`btn ${plan.featured ? 'btn--primary' : 'btn--soft'}`}
                 >
-                  Book now
+                  {gifts.bookNow}
                 </BookButton>
               </article>
             ))}
@@ -69,7 +69,7 @@ export default function Gifts() {
       <section className="section section--blush">
         <div className="container">
           <div className="for-whom reveal">
-            <h2 className="h3">For whom</h2>
+            <h2 className="h3">{gifts.forWhomTitle}</h2>
             <div className="prose">
               <p>{gifts.forWhom}</p>
             </div>
@@ -80,12 +80,12 @@ export default function Gifts() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
-            <h2 className="h2">What we can explore</h2>
+            <h2 className="h2">{gifts.exploreTitle}</h2>
             <p className="lead">{gifts.topicsIntro}</p>
           </div>
           <div className="split split--wide">
             <div className="split__col reveal">
-              <h3 className="h3">Topics</h3>
+              <h3 className="h3">{gifts.topicsTitle}</h3>
               <ul className="list list--columns list--flow">
                 {gifts.topics.map((t) => (
                   <li key={t}>{t}</li>
@@ -93,7 +93,7 @@ export default function Gifts() {
               </ul>
             </div>
             <div className="split__col reveal" style={{ transitionDelay: '100ms' }}>
-              <h3 className="h3">How we work</h3>
+              <h3 className="h3">{gifts.formsTitle}</h3>
               <ul className="list list--flow">
                 {gifts.forms.map((f) => (
                   <li key={f}>{f}</li>
@@ -108,7 +108,9 @@ export default function Gifts() {
         tone="blush"
         title={
           <>
-            The free <span className="nowrap">20-minute</span> call
+            {gifts.checkInTitle.start}
+            <span className="nowrap">{gifts.checkInTitle.keep}</span>
+            {gifts.checkInTitle.end}
           </>
         }
         text={gifts.checkIn}

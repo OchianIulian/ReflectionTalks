@@ -5,7 +5,7 @@ import { reducedMotion, revealLines } from '../lib/motion'
 import Portrait from './Portrait'
 import RiverCta from './RiverCta'
 
-const RIVER = { src: landscape.src, alt: 'A river valley at sunset', focus: '56% 62%' }
+const RIVER = { src: landscape.src, alt: landscape.alt, focus: '56% 62%' }
 
 // Sabina's three questions, all on screen at once, then her answer in the light.
 // Plain scrolling: nothing holds the page, the next thing is always in sight.
@@ -26,7 +26,7 @@ export default function HomeQuestions() {
         <div className="container asks__grid">
           <Portrait photo={RIVER} lazy className="asks__photo reveal" />
           <div className="asks__body">
-            <p className="asks__label reveal">Three questions to begin with</p>
+            <p className="asks__label reveal">{welcome.questionsLabel}</p>
             <ol className="asks__list">
               {welcome.questions.map((question, i) => (
                 <li key={question} className="reveal" style={{ transitionDelay: `${i * 80}ms` }}>
@@ -49,7 +49,7 @@ export default function HomeQuestions() {
               <blockquote className="answer__quote" data-lines>
                 {welcome.answer.join(' ')}
               </blockquote>
-              <p className="answer__note reveal">You are ready. For sure! See you on the inside.</p>
+              <p className="answer__note reveal">{welcome.answerNote}</p>
             </div>
           </div>
 
@@ -58,7 +58,7 @@ export default function HomeQuestions() {
             {/* the four pillars of working with her, on a sheet of paper framed like her photos */}
             <div className="expect reveal">
               <div className="expect__sheet">
-                <h3 className="expect__title">What you can expect</h3>
+                <h3 className="expect__title">{welcome.expectTitle}</h3>
                 <ul className="expect__pillars">
                   {welcome.ways.map((w, i) => (
                     <li key={w} className="reveal" style={{ transitionDelay: `${200 + i * 110}ms` }}>
@@ -71,7 +71,7 @@ export default function HomeQuestions() {
             </div>
             <img className="answer__signature reveal" src={images.signature} alt={brand.person} />
             <div className="reveal">
-              <RiverCta to="/story">Read my story</RiverCta>
+              <RiverCta to="/story">{welcome.readStory}</RiverCta>
             </div>
           </div>
         </div>

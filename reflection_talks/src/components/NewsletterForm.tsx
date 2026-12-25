@@ -16,7 +16,7 @@ export default function NewsletterForm({ className = '' }: NewsletterFormProps) 
     if (newsletter.action) return
     event.preventDefault()
     const email = String(new FormData(event.currentTarget).get('email') ?? '')
-    const body = encodeURIComponent(`Please add ${email} to the monthly newsletter.`)
+    const body = encodeURIComponent(newsletter.body(email))
     window.location.href = `${links.newsletter}&body=${body}`
     setOpened(true)
   }
@@ -29,7 +29,7 @@ export default function NewsletterForm({ className = '' }: NewsletterFormProps) 
       onSubmit={onSubmit}
     >
       <label htmlFor={id} className="sr-only">
-        Your email
+        {newsletter.field}
       </label>
       <input
         id={id}
@@ -38,10 +38,10 @@ export default function NewsletterForm({ className = '' }: NewsletterFormProps) 
         type="email"
         required
         autoComplete="email"
-        placeholder="Your email"
+        placeholder={newsletter.field}
       />
       <button type="submit" className="btn btn--primary signup__button">
-        Sign up
+        {newsletter.button}
       </button>
       {opened && (
         <p className="signup__note" role="status">

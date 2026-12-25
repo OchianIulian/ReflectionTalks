@@ -1,25 +1,25 @@
 import BookButton from '../components/BookButton'
 import NextStop from '../components/NextStop'
 import PageHero from '../components/PageHero'
-import { contact, images, links, newsletter } from '../data/content'
+import { contact, contactPage, images, links, newsletter, ui } from '../data/content'
 
 const CHANNELS = [
   {
     title: 'Instagram',
-    text: 'For extra inspiration and interaction, follow me on Instagram.',
-    action: `Follow ${contact.instagramHandle}`,
+    text: contactPage.instagramText,
+    action: contactPage.follow(contact.instagramHandle),
     href: contact.instagram,
     external: true,
   },
   {
-    title: 'Newsletter',
+    title: contactPage.newsletterTitle,
     text: newsletter.text,
-    action: 'Sign up',
+    action: newsletter.button,
     href: '#newsletter',
   },
   {
-    title: 'Email the team',
-    text: 'For PodcastTalks requests, speaking at events, or any other requests and questions.',
+    title: contactPage.teamTitle,
+    text: contactPage.teamText,
     action: contact.personalEmail,
     href: links.team,
   },
@@ -28,11 +28,11 @@ const CHANNELS = [
 export default function Contact() {
   return (
     <>
-      <PageHero title="Great to have you here" image={images.contact}>
-        <p className="hook">Love you, and hope to see you soon!</p>
-        <p className="lead">Forever connected.</p>
+      <PageHero title={contactPage.title} image={images.contact}>
+        <p className="hook">{contactPage.hook}</p>
+        <p className="lead">{contactPage.lead}</p>
         <div className="actions">
-          <BookButton className="btn btn--primary">Book a free 20-min call</BookButton>
+          <BookButton className="btn btn--primary">{ui.bookCallLong}</BookButton>
         </div>
       </PageHero>
 

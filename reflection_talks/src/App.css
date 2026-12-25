@@ -260,6 +260,8 @@
   line-height: 0.96;
   letter-spacing: -0.015em;
   text-shadow: 0 2px 34px rgba(20, 10, 6, 0.45);
+  /* even lines: the Dutch title is longer and would leave one word alone */
+  text-wrap: balance;
 }
 
 .hero__lead {
@@ -636,6 +638,7 @@
   color: var(--espresso);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap; /* “Introductieaanbod −40%” stays one pill */
 }
 
 /* „For whom” pe Gifts: un singur bloc scurt, la mijloc */

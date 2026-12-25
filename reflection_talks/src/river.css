@@ -576,6 +576,7 @@
   font-weight: 500;
   font-size: clamp(38px, 4.2vw, 58px);
   line-height: 1.04;
+  text-wrap: balance;
   transition: color 0.3s;
 }
 
@@ -630,6 +631,65 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
+}
+
+/* „Liever in het Nederlands?”: a small note in the corner, for browsers that speak the other language */
+.lang-hint {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 28px);
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 22px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--espresso);
+  font: 500 15px/1.2 var(--font-text);
+  box-shadow:
+    0 0 0 1px rgba(217, 165, 78, 0.4),
+    0 18px 40px -16px rgba(43, 26, 20, 0.5);
+  animation: dock-in 0.9s var(--ease) backwards;
+}
+
+.lang-hint__go {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--ivory);
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.lang-hint__go:hover {
+  background: #3d2820;
+}
+
+.lang-hint__close {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--cocoa);
+  cursor: pointer;
+}
+
+.lang-hint__close span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 18.5px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.lang-hint__close span + span {
+  transform: rotate(-45deg);
 }
 
 .dock__dot {
@@ -875,6 +935,20 @@
   color: inherit;
   font: 500 15px/1 var(--font-text);
   cursor: pointer;
+}
+
+/* the same EN · NL as in the bar underneath, in the same place */
+.map__lang {
+  margin-left: auto;
+  margin-right: 18px;
+}
+
+.map__lang + .map__close {
+  margin-left: 0;
+}
+
+.map__lang-low {
+  display: none;
 }
 
 .map__x {
@@ -1241,6 +1315,47 @@
     font-size: 14px;
   }
 
+  /* the map's bar is as tight as the header's, so EN · NL sits in the same place */
+  .map__bar {
+    gap: 10px;
+  }
+
+  .map__lang {
+    margin-right: 0;
+    font-size: 13px;
+  }
+
+  .map__lang .lang__item {
+    padding-inline: 3px;
+  }
+
+  .map__close {
+    gap: 8px;
+    padding-left: 6px;
+    padding-right: 0;
+  }
+
+  .map__x {
+    width: 26px;
+  }
+
+  /* the note takes the bottom of the screen on phones: the booking button waits until it is answered */
+  .lang-hint {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .lang-hint p {
+    flex: 1;
+  }
+
+  .has-lang-hint .dock {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .map__body {
     grid-template-columns: 1fr;
     align-items: start;
@@ -1286,4 +1401,25 @@
 .map :focus:not(:focus-visible),
 .booking :focus:not(:focus-visible) {
   outline: none;
+}
+
+/* the narrowest phones: EN · NL moves from the map's bar down to its bottom row */
+@media (max-width: 374px) {
+  .map__lang {
+    display: none;
+  }
+
+  .map__lang + .map__close {
+    margin-left: auto;
+  }
+
+  .map__lang-low {
+    display: inline-flex;
+    margin-left: auto;
+    color: rgba(251, 245, 236, 0.85);
+  }
+
+  .map__lang-low .lang__item {
+    color: inherit;
+  }
 }

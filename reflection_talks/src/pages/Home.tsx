@@ -3,7 +3,7 @@ import HeroLandscape from '../components/HeroLandscape'
 import HomeQuestions from '../components/HomeQuestions'
 import HomeStops from '../components/HomeStops'
 import Spiral from '../components/Spiral'
-import { brand, welcome } from '../data/content'
+import { brand, ui, welcome } from '../data/content'
 
 export default function Home() {
   return (
@@ -11,9 +11,10 @@ export default function Home() {
       {/* evening: the landscape and an invitation */}
       <HeroLandscape next="questions">
         <h1 className="hero__title">
-          Return to your <span className="accent">natural Self</span>
+          {welcome.heroTitle.start}
+          <span className="accent">{welcome.heroTitle.accent}</span>
         </h1>
-        <p className="hero__lead">A place to experience and deepen your inner calmness and peace.</p>
+        <p className="hero__lead">{welcome.heroLead}</p>
       </HeroLandscape>
 
       {/* the night: Sabina's questions, then her answer in the light */}
@@ -27,8 +28,8 @@ export default function Home() {
         <div className="container">
           <span className="sunrise__sun" aria-hidden="true" />
           <div className="sunrise__head reveal">
-            <h2 className="h2">Your first step</h2>
-            <p className="lead">A free 20-minute call with Sabina.</p>
+            <h2 className="h2">{welcome.firstStepTitle}</h2>
+            <p className="lead">{welcome.firstStepLead}</p>
           </div>
           <ol className="sunrise__steps">
             {welcome.firstSteps.map((step, i) => (
@@ -39,7 +40,7 @@ export default function Home() {
             ))}
           </ol>
           <div className="sunrise__cta reveal" data-dock-hide="0">
-            <BookButton className="btn btn--primary btn--lg">Book a free 20-min call</BookButton>
+            <BookButton className="btn btn--primary btn--lg">{ui.bookCallLong}</BookButton>
           </div>
 
           <figure className="sunrise__quote reveal">

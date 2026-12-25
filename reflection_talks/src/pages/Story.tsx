@@ -8,7 +8,7 @@ import { brand, images, lifepath, newsletter } from '../data/content'
 export default function Story() {
   return (
     <>
-      <PageHero title="My Lifepath" image={images.banner} />
+      <PageHero title={lifepath.title} image={images.banner} />
 
       {/* Her story as she wrote it: a letter, from "Hey Sweet Friends" to "Lots of Love", on one framed sheet */}
       <section className="section">
@@ -35,14 +35,14 @@ export default function Story() {
               ))}
 
               <section className="letter__part reveal">
-                <h2 className="letter__title">As it’s meant to be</h2>
+                <h2 className="letter__title">{lifepath.closingTitle}</h2>
                 <div className="prose">
                   {lifepath.closing.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
                 <div className="sign">
-                  <span>Lots of Love,</span>
+                  <span>{lifepath.signOff}</span>
                   <img src={images.signature} alt={brand.person} />
                 </div>
               </section>
@@ -50,7 +50,7 @@ export default function Story() {
               {/* a letter ends with a P.S.: here, the invitation to her monthly letters */}
               <div className="letter__ps reveal">
                 <p>
-                  <span className="letter__ps-mark">P.S.</span> {newsletter.storyNote}
+                  <span className="letter__ps-mark">{lifepath.ps}</span> {newsletter.storyNote}
                 </p>
                 <NewsletterForm />
               </div>

@@ -85,6 +85,13 @@ p {
   margin: 0;
 }
 
+/* no single word left alone on the last line (Dutch words are long) */
+p,
+li,
+.footer__col a {
+  text-wrap: pretty;
+}
+
 ::selection {
   background: var(--glow);
   color: var(--espresso);
@@ -342,6 +349,45 @@ p {
   transform: translateX(3px);
 }
 
+/* EN · NL: limba citită e plină și subliniată cu auriu, cealaltă e un link mai stins */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: 500 14px/1 var(--font-text);
+}
+
+.lang__item {
+  padding: 10px 5px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.62;
+  transition: opacity 0.3s;
+}
+
+a.lang__item:hover {
+  opacity: 1;
+}
+
+.lang__item.is-current {
+  opacity: 1;
+  text-decoration: underline 1px var(--gold);
+  text-underline-offset: 6px;
+}
+
+.lang__sep {
+  opacity: 0.45;
+}
+
+.header__lang {
+  margin-left: auto;
+  margin-right: -14px;
+}
+
+.header__lang + .header__river {
+  margin-left: 0;
+}
+
 html.is-locked {
   overflow: hidden;
 }
@@ -507,6 +553,15 @@ html.is-locked {
   padding-top: 24px;
   border-top: 1px solid rgba(156, 113, 48, 0.2);
   font-size: 13px;
+  align-items: center;
+}
+
+.footer__lang {
+  font-size: 13px;
+}
+
+.footer__lang .lang__item {
+  padding-block: 4px;
 }
 
 /* ---------- Tabletă și telefon ---------- */
@@ -542,6 +597,49 @@ html.is-locked {
   .brand .spiral {
     width: 26px;
     height: 26px;
+  }
+
+  /* logo, EN · NL and the river button share one narrow line: everything a little tighter */
+  .header__bar {
+    gap: 10px;
+  }
+
+  .header__lang {
+    margin-right: 0;
+    font-size: 13px;
+  }
+
+  .header__lang .lang__item {
+    padding-inline: 3px;
+  }
+
+  .header__river {
+    gap: 8px;
+    padding-left: 6px;
+    padding-right: 0;
+    white-space: nowrap;
+  }
+
+  .header__river svg {
+    width: 26px;
+  }
+}
+
+/* the narrowest phones: the language switch waits in the river map and the footer */
+@media (max-width: 760px) {
+  /* copyright and the closing words on one line, the language switch under them */
+  .footer__lang {
+    order: 3;
+  }
+}
+
+@media (max-width: 374px) {
+  .header__lang {
+    display: none;
+  }
+
+  .header__lang + .header__river {
+    margin-left: auto;
   }
 }
 

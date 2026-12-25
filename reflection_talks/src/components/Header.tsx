@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { brand } from '../data/content'
+import { brand, ui } from '../data/content'
 import { useToneAt } from '../hooks/useToneAt'
+import LangSwitch from './LangSwitch'
 import RiverMap from './RiverMap'
 import Spiral from './Spiral'
 
@@ -15,10 +16,12 @@ export default function Header() {
   return (
     <header className={`header ${toneClass}`}>
       <div className="container header__bar">
-        <Link to="/" className="brand" aria-label={`${brand.name} — home`}>
+        <Link to="/" className="brand" aria-label={`${brand.name} — ${ui.home}`}>
           <Spiral />
           {brand.name}
         </Link>
+
+        <LangSwitch className="header__lang" />
 
         <button
           type="button"
@@ -27,7 +30,7 @@ export default function Header() {
           aria-expanded={mapOpen}
           onClick={() => setMapOpen(true)}
         >
-          The river
+          {ui.theRiver}
           <svg viewBox="0 0 28 16" aria-hidden="true">
             <path d="M1 3.5c3.2-2.4 6.3-2.4 9.5 0s6.3 2.4 9.5 0 5.4-2.1 7.5-.6" />
             <path d="M1 12.5c3.2-2.4 6.3-2.4 9.5 0s6.3 2.4 9.5 0 5.4-2.1 7.5-.6" />
