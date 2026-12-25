@@ -1,81 +1,107 @@
-import CheckInBand from '../components/CheckInBand'
+import BookButton from '../components/BookButton'
+import NextStop from '../components/NextStop'
+import { Icon } from '../components/Icon'
 import PageHero from '../components/PageHero'
-import { destiny, images, links } from '../data/content'
+import { destiny, images, landscape } from '../data/content'
+
+// The four things someone needs before anything else.
+const FACTS = [
+  { value: `${destiny.seats} seats`, note: 'Small group' },
+  { value: destiny.duration, note: 'Weekly group sessions' },
+  { value: destiny.nextGroup, note: 'Next group' },
+  { value: `€${destiny.price}`, note: 'Your investment' },
+]
 
 export default function Destiny() {
   return (
     <>
-      <PageHero
-        eyebrow="6-week group program"
-        title="Your Next Destiny"
-        image={images.destiny}
-      >
-        {destiny.questions.map((q) => (
-          <p key={q} className="lead">
-            {q}
-          </p>
-        ))}
-        <p>{destiny.lead}</p>
-        <div className="hero__cta">
-          <a className="btn btn--solid" href={links.destiny}>
-            Reserve your seat
-          </a>
-          <a className="btn btn--outline" href={links.checkIn}>
-            Free check-in call
-          </a>
+      {/* what it is */}
+      <PageHero title="Your Next Destiny" image={images.destiny}>
+        <p className="hook">{destiny.questions[0]}</p>
+        <p className="lead">{destiny.subtitle}</p>
+        <div className="actions">
+          <BookButton kind="destiny" className="btn btn--primary">Reserve your seat</BookButton>
+          <BookButton className="link">Talk it through first</BookButton>
         </div>
       </PageHero>
 
-      <section className="section tone--rose">
-        <div className="container split">
-          <div>
-            <p className="eyebrow reveal">How to hold your future potential</p>
-            <h2 className="section__title reveal">What can you expect?</h2>
-            <ul className="hearts reveal">
+      {/* the facts, then what you get */}
+      <section className="section">
+        <div className="container">
+          <ul className="facts reveal">
+            {FACTS.map((f) => (
+              <li key={f.note}>
+                <strong>{f.value}</strong>
+                <span>{f.note}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="reveal">
+            <h2 className="h2">What you will gain</h2>
+            <ul className="gains">
               {destiny.expect.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.text}>
+                  <Icon name={item.icon} />
+                  <span>{item.text}</span>
+                </li>
               ))}
             </ul>
           </div>
-          <div>
-            <p className="eyebrow reveal">What does it look like?</p>
-            <h2 className="section__title reveal">The format</h2>
-            <ul className="hearts reveal">
+        </div>
+      </section>
+
+      {/* how it works */}
+      <section className="section section--blush">
+        <div className="container split">
+          <div className="reveal">
+            <h2 className="h3">How it works</h2>
+            <div className="prose">
+              <p>{destiny.lead}</p>
+              <p>{destiny.questions[1]}</p>
+            </div>
+            <p className="motto">{destiny.motto}</p>
+          </div>
+          <div className="split__col reveal" style={{ transitionDelay: '100ms' }}>
+            <h2 className="h3">What it looks like</h2>
+            <ul className="list">
               {destiny.format.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="motto reveal">{destiny.motto}</p>
           </div>
         </div>
       </section>
 
-      <section className="section tone--brown">
+      {/* for whom, and one button */}
+      <section className="section">
         <div className="container">
-          <article className="ticket reveal">
-            <div className="ticket__info">
-              <p className="eyebrow">Start</p>
-              <h2 className="section__title">{destiny.start}</h2>
-              <p>
-                {destiny.forWhom} There is room for <strong>{destiny.seats} people</strong> — don’t
-                wait too long!
-              </p>
-            </div>
-            <div className="ticket__price">
-              <p className="plan__price">
-                <strong>€{destiny.earlyPrice}</strong>
-                <s>€{destiny.price}</s>
-              </p>
-              <p className="ticket__note">Early-bird price until {destiny.earlyUntil}</p>
-              <a className="btn btn--cream" href={links.destiny}>
-                Reserve your seat
-              </a>
+          <article className="panel dark reveal">
+            <img className="panel__bg" src={landscape.small} alt="" loading="lazy" aria-hidden="true" />
+            <div className="panel__grid">
+              <div>
+                <h2 className="h2">Who it is for</h2>
+                <div className="prose">
+                  <p>{destiny.forWhom}</p>
+                  <p>
+                    There is room for {destiny.seats} people. {destiny.nextGroup}.
+                  </p>
+                </div>
+              </div>
+              <div className="panel__price">
+                <strong>€{destiny.price}</strong>
+                <span>
+                  {destiny.duration} · {destiny.seats} seats
+                </span>
+                <div className="actions">
+                  <BookButton kind="destiny" className="btn btn--primary">Reserve your seat</BookButton>
+                  <BookButton className="link">Book a free call first</BookButton>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </section>
-
-      <CheckInBand title="Want to talk it through first?" />
+      <NextStop />
     </>
   )
 }

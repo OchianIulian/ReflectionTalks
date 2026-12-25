@@ -1,3 +1,5 @@
+import BookButton from '../components/BookButton'
+import NextStop from '../components/NextStop'
 import PageHero from '../components/PageHero'
 import { contact, images, links } from '../data/content'
 
@@ -26,33 +28,28 @@ const CHANNELS = [
 export default function Contact() {
   return (
     <>
-      <PageHero
-        eyebrow="Get in touch"
-        title="Great to have you here"
-        image={images.contact}
-        tone="rose"
-      >
-        <p className="lead">Love you, and hope to see you soon!</p>
-        <p>Forever connected.</p>
+      <PageHero title="Great to have you here" image={images.contact}>
+        <p className="hook">Love you, and hope to see you soon!</p>
+        <p className="lead">Forever connected.</p>
+        <div className="actions">
+          <BookButton className="btn btn--primary">Book a free 20-min call</BookButton>
+        </div>
       </PageHero>
 
-      <section className="section tone--brown">
+      <section className="section">
         <div className="container channels">
           {CHANNELS.map((c, i) => (
             <article key={c.title} className="channel reveal" style={{ transitionDelay: `${i * 90}ms` }}>
-              <h2 className="channel__title">{c.title}</h2>
+              <h2>{c.title}</h2>
               <p>{c.text}</p>
-              <a
-                className="channel__link"
-                href={c.href}
-                {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              >
-                {c.action} <span aria-hidden="true">→</span>
+              <a className="link" href={c.href} {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                {c.action}
               </a>
             </article>
           ))}
         </div>
       </section>
+      <NextStop />
     </>
   )
 }

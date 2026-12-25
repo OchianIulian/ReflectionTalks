@@ -1,28 +1,41 @@
 import { Link } from 'react-router-dom'
-import { brand, contact, links, nav } from '../data/content'
+import { brand, contact, links, moreNav, river } from '../data/content'
+import BookButton from './BookButton'
+import RiverLink from './RiverLink'
 import Spiral from './Spiral'
 
 const YEAR = new Date().getFullYear()
 
+// The river ends in the morning: a light footer, with the same stops as the map.
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <Link to="/" className="footer__logo">
-            <Spiral className="footer__mark" />
+          <Link to="/" className="brand">
+            <Spiral />
             {brand.name}
           </Link>
-          <p className="footer__quote">“{brand.quote}”</p>
+          <p className="footer__quote">Return to your natural Self.</p>
         </div>
 
-        <nav className="footer__col" aria-label="Footer navigation">
-          <h2 className="footer__title">Explore</h2>
-          {nav.map((link) => (
+        <nav className="footer__col" aria-label="The river">
+          <h2 className="footer__title">The river</h2>
+          {river.map((stop) => (
+            <RiverLink key={stop.to} to={stop.to}>
+              {stop.title}
+            </RiverLink>
+          ))}
+        </nav>
+
+        <nav className="footer__col" aria-label="More pages">
+          <h2 className="footer__title">More</h2>
+          {moreNav.map((link) => (
             <Link key={link.to} to={link.to}>
               {link.label}
             </Link>
           ))}
+          <BookButton className="footer__book">Book a free call</BookButton>
         </nav>
 
         <div className="footer__col">

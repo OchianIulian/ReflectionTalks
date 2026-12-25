@@ -1,39 +1,33 @@
 import type { ReactNode } from 'react'
-import type { Photo } from '../data/content'
-import PhotoImg from './PhotoImg'
-import Spiral from './Spiral'
+import { useLocation } from 'react-router-dom'
+import { river, type Photo } from '../data/content'
+import { stopTransition } from '../lib/useRiverNavigate'
+import Portrait from './Portrait'
 
 type PageHeroProps = {
-  eyebrow: string
   title: string
   image: Photo
-  tone?: 'brown' | 'rose' | 'clay'
   children: ReactNode
 }
 
-export default function PageHero({
-  eyebrow,
-  title,
-  image,
-  tone = 'brown',
-  children,
-}: PageHeroProps) {
+// First screen of the inner pages: the evening, with Sabina's photo on the right.
+// The photo carries the same transition name as on the river, so the one you clicked grows into it.
+export default function PageHero({ title, image, children }: PageHeroProps) {
+  const { pathname } = useLocation()
+  const stop = river.find((s) => s.to === pathname)
+
   return (
-    <section className={`page-hero tone--${tone}`}>
-      <Spiral className="page-hero__spiral" spinning />
-      <div className="container page-hero__inner">
-        <div className="page-hero__copy">
-          <p className="eyebrow reveal">{eyebrow}</p>
-          <h1 className="page-hero__title reveal">{title}</h1>
-          <div className="page-hero__body reveal" style={{ transitionDelay: '120ms' }}>
-            {children}
-          </div>
+    <section className="page-hero dark" data-tone="dark">
+      <div className="container page-hero__grid">
+        <div className="page-hero__copy reveal">
+          <h1 className="page-hero__title">{title}</h1>
+          {children}
         </div>
-        <figure className="page-hero__media reveal" style={{ transitionDelay: '180ms' }}>
-          <div className="arch">
-            <PhotoImg photo={image} />
-          </div>
-        </figure>
+        <Portrait
+          photo={image}
+          className="page-hero__portrait"
+          style={stop ? { viewTransitionName: stopTransition(stop.key) } : undefined}
+        />
       </div>
     </section>
   )

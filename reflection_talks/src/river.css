@@ -1,0 +1,1092 @@
+/* ==========================================================================
+   Râul: întrebările, opririle, harta-meniu, fereastra de programare.
+   Home e o călătorie de la seară la dimineață; fiecare pagină e o oprire.
+   ========================================================================== */
+
+:root {
+  --dusk: #3a2418; /* amurgul: după întrebări, înainte de lumină */
+}
+
+/* ---------- Trecerea între pagini: poza pe care ai apăsat crește în pagina nouă ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.85s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* a wide card photo can grow into a tall one: crop it instead of stretching it */
+::view-transition-old(*),
+::view-transition-new(*) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Întrebările: toate trei deodată, lângă peisaj ---------- */
+
+.asks {
+  padding: var(--section-pad) 0;
+}
+
+.asks__grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1fr);
+  gap: clamp(48px, 7vw, 110px);
+  align-items: center;
+}
+
+.asks__photo {
+  max-width: 440px;
+}
+
+.asks__label,
+.answer__label {
+  font-size: 15px;
+  color: var(--glow);
+}
+
+.asks__list {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asks__list li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  padding: 30px 0;
+  border-top: 1px solid rgba(217, 165, 78, 0.24);
+}
+
+.asks__list li:last-child {
+  border-bottom: 1px solid rgba(217, 165, 78, 0.24);
+}
+
+.asks__num {
+  padding-top: 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.asks__q {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 2.7vw, 42px);
+  line-height: 1.14;
+  color: var(--ivory);
+}
+
+/* ---------- Răspunsul Sabinei, în lumină ---------- */
+
+.answer {
+  padding: var(--section-pad) 0;
+  background: var(--ivory);
+}
+
+.answer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+  gap: clamp(48px, 7vw, 110px);
+  align-items: center;
+}
+
+.answer__portrait {
+  order: 2;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.answer__label {
+  color: var(--gold-deep);
+}
+
+.answer__quote {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 3.8vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.answer__note {
+  margin-top: 24px;
+  font-size: 18px;
+  color: var(--cocoa);
+}
+
+.answer__ways {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(156, 113, 48, 0.22);
+}
+
+.answer__ways span {
+  font-size: 14px;
+  color: var(--gold-deep);
+}
+
+.answer__ways ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 23px;
+}
+
+.answer__ways li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.answer__ways li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.answer__sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  margin-top: 30px;
+}
+
+.answer__sign img {
+  width: 180px;
+  height: auto;
+  filter: invert(1) brightness(0.45) sepia(0.6);
+}
+
+/* ---------- Opririle: patru carduri mari, cu râul curgând printre ele ---------- */
+
+.stops {
+  padding: var(--section-pad) 0;
+  background: var(--sand);
+}
+
+.stops__head {
+  max-width: 640px;
+}
+
+.stops__head .lead {
+  margin-top: 14px;
+}
+
+.stops__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(64px, 9vw, 140px);
+  row-gap: clamp(56px, 6vw, 88px);
+  margin-top: clamp(48px, 5vw, 72px);
+  padding-bottom: 90px;
+}
+
+.stops__river {
+  position: absolute;
+  top: -30px;
+  bottom: 0;
+  left: 50%;
+  width: 80px;
+  height: calc(100% + 30px);
+  margin-left: -40px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stops__river path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+.door {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.door:nth-of-type(even) {
+  margin-top: 90px;
+  margin-bottom: -90px;
+}
+
+.door__photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #3a1f15;
+  box-shadow: var(--shadow);
+  clip-path: inset(0);
+}
+
+.door.reveal .door__photo {
+  clip-path: inset(8% 6% 8% 6%);
+  transition: clip-path 1.4s var(--ease);
+}
+
+.door.reveal.is-visible .door__photo {
+  clip-path: inset(0);
+}
+
+.door__photo .photo {
+  transition: scale 1.2s var(--ease);
+}
+
+.door:hover .door__photo .photo {
+  scale: 1.05;
+}
+
+.door__body {
+  padding-top: 26px;
+}
+
+.door__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--gold-deep);
+}
+
+.door__meta span {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.door__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 3.2vw, 48px);
+  line-height: 1.05;
+  transition: color 0.3s;
+}
+
+.door:hover .door__title {
+  color: var(--gold-deep);
+}
+
+.door__line {
+  max-width: 40ch;
+  margin-top: 10px;
+  color: var(--cocoa);
+}
+
+.door__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(43, 26, 20, 0.3);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.door__go svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 0.5s var(--ease);
+}
+
+.door:hover .door__go svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Dimineața: primul pas ---------- */
+
+.sunrise {
+  position: relative;
+  padding: clamp(110px, 12vw, 160px) 0 clamp(90px, 10vw, 130px);
+  background: var(--blush);
+  text-align: center;
+}
+
+.sunrise__sun {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0 auto 34px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow:
+    0 0 0 10px rgba(217, 165, 78, 0.16),
+    0 0 0 24px rgba(217, 165, 78, 0.07);
+}
+
+.sunrise__head .lead {
+  margin: 14px auto 0;
+}
+
+.sunrise__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 920px;
+  margin: 56px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sunrise__steps::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 17%;
+  right: 17%;
+  height: 1px;
+  background: rgba(156, 113, 48, 0.35);
+}
+
+.sunrise__steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.25;
+}
+
+.sunrise__steps li span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(156, 113, 48, 0.4);
+  border-radius: 50%;
+  background: var(--paper);
+  font-size: 20px;
+  color: var(--gold-deep);
+}
+
+.sunrise__cta {
+  margin-top: 52px;
+}
+
+.sunrise__quote {
+  max-width: 780px;
+  margin: clamp(80px, 9vw, 120px) auto 0;
+}
+
+.sunrise__quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.28;
+}
+
+/* ---------- „Next on the river”, la finalul fiecărei pagini ---------- */
+
+.next {
+  padding: clamp(60px, 7vw, 100px) 0;
+  background: var(--ivory);
+  border-top: 1px solid rgba(156, 113, 48, 0.14);
+}
+
+.next__card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.next__portrait {
+  margin: 0 12px 12px 0;
+}
+
+.next__portrait::before {
+  inset: 12px -12px -12px 12px;
+}
+
+.next__thumb {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.next__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.next__label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--gold-deep);
+}
+
+.next__label::after {
+  content: '';
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.5s var(--ease);
+}
+
+.next__card:hover .next__label::after {
+  width: 90px;
+}
+
+.next__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 4.2vw, 58px);
+  line-height: 1.04;
+  transition: color 0.3s;
+}
+
+.next__card:hover .next__title {
+  color: var(--gold-deep);
+}
+
+.next__line {
+  max-width: 40ch;
+  margin-top: 10px;
+  color: var(--cocoa);
+}
+
+/* ---------- Butonul de programare, mereu pe ecran ---------- */
+
+.dock {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 28px);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 22px 14px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--ivory);
+  font: 500 15px/1 var(--font-text);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(217, 165, 78, 0.25),
+    0 18px 40px -16px rgba(43, 26, 20, 0.55);
+  animation: dock-in 0.9s 1.4s var(--ease) backwards;
+  transition:
+    background-color 0.4s,
+    color 0.4s,
+    opacity 0.3s,
+    transform 0.4s var(--ease);
+}
+
+.dock:hover {
+  transform: translateY(-2px);
+}
+
+.dock--dark {
+  background: var(--cream);
+  color: var(--espresso);
+}
+
+.dock.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.dock__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: dot 2.6s ease-out infinite;
+}
+
+@keyframes dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 165, 78, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(217, 165, 78, 0);
+  }
+}
+
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- Fereastra de programare ---------- */
+
+.booking {
+  width: min(660px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100svh - 40px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--espresso);
+  box-shadow: 0 40px 120px -30px rgba(18, 10, 7, 0.7);
+  overflow: auto;
+}
+
+.booking[open] {
+  animation: booking-in 0.5s var(--ease);
+}
+
+.booking::backdrop {
+  background: rgba(18, 10, 7, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.booking--embed {
+  width: min(1000px, calc(100% - 32px));
+  height: min(780px, calc(100svh - 40px));
+}
+
+@keyframes booking-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+.booking__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.booking__head h2 {
+  padding-right: 48px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.05;
+}
+
+.booking__head p {
+  max-width: 46ch;
+  margin-top: 10px;
+  color: var(--cocoa);
+}
+
+.booking__frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ivory);
+}
+
+.booking__soon {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(156, 113, 48, 0.18);
+}
+
+.booking__steps {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.booking__steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  counter-increment: step;
+}
+
+.booking__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(156, 113, 48, 0.4);
+  border-radius: 50%;
+  font-family: var(--font-text);
+  font-size: 14px;
+  color: var(--gold-deep);
+}
+
+.booking__soon > p {
+  max-width: 48ch;
+  color: var(--cocoa);
+}
+
+.booking .actions {
+  margin-top: 26px;
+}
+
+.booking__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sand);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.booking__close:hover {
+  background: var(--blush);
+}
+
+.booking__close span,
+.map__x span {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 21px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.booking__close span:first-child,
+.map__x span:first-child {
+  transform: rotate(45deg);
+}
+
+.booking__close span:last-child,
+.map__x span:last-child {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Harta râului: meniul ---------- */
+
+.map {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--night);
+  color: var(--ivory);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.map[open] {
+  display: flex;
+  flex-direction: column;
+  animation: map-in 0.5s var(--ease);
+}
+
+.map::backdrop {
+  background: var(--night);
+}
+
+@keyframes map-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.map__bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.map__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--header-h);
+}
+
+.map__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  padding: 10px 4px 10px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 15px/1 var(--font-text);
+  cursor: pointer;
+}
+
+.map__x {
+  position: relative;
+  width: 30px;
+  height: 18px;
+}
+
+.map__x span {
+  left: 3px;
+  right: 3px;
+  top: 8px;
+}
+
+.map__body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+  padding-block: clamp(16px, 4vh, 48px);
+}
+
+.map__river {
+  position: relative;
+}
+
+.map__line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.map__line path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s 0.15s var(--ease) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.map__river ol {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map__river li {
+  position: relative;
+  padding-left: 84px;
+  animation: rise 0.7s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 90ms + 250ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.map__dot {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) - 6px);
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border: 1.4px solid var(--gold);
+  border-radius: 50%;
+  background: var(--night);
+  transition:
+    background-color 0.4s,
+    transform 0.4s var(--ease);
+}
+
+.map__river li:hover .map__dot,
+.map__river li:focus-within .map__dot {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.map__river li.is-here .map__dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 7px rgba(217, 165, 78, 0.18);
+}
+
+.map__river a {
+  display: block;
+  padding: clamp(6px, 1.3vh, 14px) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.map__title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 3.6vh + 1.4vw, 62px);
+  line-height: 1.05;
+  transition:
+    color 0.3s,
+    translate 0.5s var(--ease);
+}
+
+.map__river a:hover .map__title,
+.map__river a:focus-visible .map__title {
+  color: var(--accent-light);
+  translate: 8px 0;
+}
+
+.map__meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  color: rgba(251, 245, 236, 0.6);
+}
+
+.map__river .is-here .map__meta {
+  color: var(--glow);
+}
+
+.map__preview {
+  position: relative;
+  height: min(58vh, 500px);
+}
+
+.map__photo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.map__photo.is-on {
+  opacity: 1;
+}
+
+.map__frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -34px rgba(0, 0, 0, 0.7);
+}
+
+.map__photo figcaption {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.3;
+  color: rgba(251, 245, 236, 0.88);
+}
+
+.map__more {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  padding-block: 22px 28px;
+  border-top: 1px solid rgba(217, 165, 78, 0.18);
+  font-size: 15px;
+}
+
+.map__more a {
+  color: rgba(251, 245, 236, 0.72);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.map__more a:hover {
+  color: var(--ivory);
+}
+
+.map__sign {
+  margin-left: auto;
+}
+
+.map__sign img {
+  display: block;
+  width: 140px;
+  height: auto;
+  filter: sepia(0.35) brightness(1.02);
+  opacity: 0.8;
+}
+
+/* ---------- Tabletă și telefon ---------- */
+
+@media (max-width: 899px) {
+  .asks__grid,
+  .answer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .asks__photo,
+  .answer__portrait {
+    width: min(78%, 360px);
+  }
+
+  .answer__portrait {
+    order: 0;
+    justify-self: start;
+  }
+
+  .stops__grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 0;
+  }
+
+  .stops__river {
+    display: none;
+  }
+
+  .door:nth-of-type(even) {
+    margin: 0;
+  }
+}
+
+/* ---------- Telefon ---------- */
+
+@media (max-width: 760px) {
+  .asks__list li {
+    grid-template-columns: 44px 1fr;
+    padding: 24px 0;
+  }
+
+  .answer__ways ul {
+    font-size: 21px;
+  }
+
+  .sunrise {
+    text-align: left;
+  }
+
+  .sunrise__sun {
+    margin-left: 0;
+  }
+
+  .sunrise__steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .sunrise__steps::before {
+    top: 22px;
+    bottom: 22px;
+    left: 22px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .sunrise__steps li {
+    grid-template-columns: 44px 1fr;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+  }
+
+  .sunrise__quote .divider {
+    margin-left: 0;
+  }
+
+  .next__card {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .dock {
+    padding: 13px 18px 13px 15px;
+    font-size: 14px;
+  }
+
+  .map__body {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .map__preview {
+    display: none;
+  }
+
+  .map__river li {
+    padding-left: 72px;
+  }
+
+  .map__sign {
+    display: none;
+  }
+
+  .booking {
+    width: 100%;
+    max-height: 92svh;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .booking--embed {
+    height: 92svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door.reveal .door__photo {
+    clip-path: none !important;
+  }
+}
+
+/* Focusul de la deschiderea ferestrelor se vede doar la tastatură. */
+.map:focus,
+.booking:focus,
+.map :focus:not(:focus-visible),
+.booking :focus:not(:focus-visible) {
+  outline: none;
+}

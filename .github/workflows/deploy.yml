@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
+# main is published at /<repo>/, and every varianta-<name> branch at /<repo>/<name>/.
 on:
   push:
-    branches: [main]
+    branches: [main, 'varianta-*']
   workflow_dispatch:
 
 permissions:
@@ -16,12 +17,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The github-pages environment only accepts deploys from main, so a push to a variant
+  # branch asks main to republish; main's run builds every variant into its own folder.
+  republish:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
         # the Vite app lives in a subfolder, not at the repo root
         working-directory: reflection_talks
+    env:
+      # Pages serves a project site from /<repo>/; assets and routes need that prefix
+      BASE: /${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v4
 
@@ -35,11 +52,34 @@ jobs:
 
       # runs `tsc -b && vite build`, so a type error fails the deploy;
       # it also copies index.html to 404.html so deep links work on Pages
-      - name: Build
+      - name: Build main
         run: npm run build
         env:
-          # Pages serves a project site from /<repo>/; assets and routes need that prefix
-          VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_BASE: ${{ env.BASE }}
+
+      - name: Build the variant branches
+        run: |
+          # adds an inline script at the top of <head>, before the app's own scripts
+          inject() {
+            node -e 'const fs = require("fs"); const [file, code] = process.argv.slice(1);
+              fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("<head>", "<head><script>" + code + "</script>"))' "$1" "$2"
+          }
+          names=""
+          for branch in $(git ls-remote --heads origin | cut -f2 | sed -n 's|^refs/heads/\(varianta-.*\)|\1|p'); do
+            name="${branch#varianta-}"
+            echo "::group::$branch -> ${BASE}${name}/"
+            git fetch --depth 1 origin "$branch"
+            git worktree add "$RUNNER_TEMP/$name" FETCH_HEAD
+            (cd "$RUNNER_TEMP/$name/reflection_talks" && npm ci && VITE_BASE="${BASE}${name}/" npm run build)
+            cp -r "$RUNNER_TEMP/$name/reflection_talks/dist" "dist/$name"
+            # back from the 404 redirect below: put the real path back before the app reads it
+            inject "dist/$name/index.html" 'var m=location.search.match(/[?&]route=([^&]*)/);if(m)history.replaceState(null,"",location.pathname+decodeURIComponent(m[1])+location.hash)'
+            names="$names\"$name\","
+            echo "::endgroup::"
+          done
+          # Pages has a single 404.html (main's): a deep link into a variant, like /<repo>/lumina/story,
+          # is sent to that variant's index.html, which then restores the path
+          inject dist/404.html "var b=\"$BASE\",v=[${names%,}],p=location.pathname;for(var i=0;i<v.length;i++){var r=b+v[i]+\"/\";if(p.indexOf(r)===0&&p.length>r.length){location.replace(r+\"?route=\"+encodeURIComponent(p.slice(r.length)+location.search)+location.hash);break}}"
 
       - uses: actions/configure-pages@v5
 

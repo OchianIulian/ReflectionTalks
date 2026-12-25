@@ -1,78 +1,41 @@
-import { useEffect, useState, type CSSProperties } from 'react'
-import { createPortal } from 'react-dom'
-import { Link, NavLink } from 'react-router-dom'
-import { brand, links, nav } from '../data/content'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { brand } from '../data/content'
+import { useToneAt } from '../hooks/useToneAt'
+import RiverMap from './RiverMap'
 import Spiral from './Spiral'
 
+// No classic menu bar: the logo leads back to the beginning, and "The river" opens the map
+// of the whole site. Booking lives in the button at the bottom of the screen.
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
-  const renderLinks = () =>
-    nav.map((link, i) => (
-      <NavLink
-        key={link.to}
-        to={link.to}
-        end
-        className={({ isActive }) => (isActive ? 'is-active' : '')}
-        style={{ '--i': i } as CSSProperties}
-        onClick={() => setMenuOpen(false)}
-      >
-        {link.label}
-      </NavLink>
-    ))
+  const tone = useToneAt('top')
+  const [mapOpen, setMapOpen] = useState(false)
+  const toneClass = tone === 'light' ? 'is-light' : tone === 'dark' ? 'is-dark' : ''
 
   return (
-    <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
+    <header className={`header ${toneClass}`}>
       <div className="container header__bar">
-        <Link to="/" className="header__brand" aria-label={`${brand.name} — home`}>
-          <Spiral className="header__mark" />
+        <Link to="/" className="brand" aria-label={`${brand.name} — home`}>
+          <Spiral />
           {brand.name}
         </Link>
 
-        <nav className="header__nav" aria-label="Main navigation">
-          {renderLinks()}
-        </nav>
-
-        <a className="btn btn--solid btn--sm header__cta" href={links.checkIn}>
-          Free check-in call
-        </a>
-
         <button
           type="button"
-          className={`header__toggle ${menuOpen ? 'is-open' : ''}`}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
+          className="header__river"
+          aria-haspopup="dialog"
+          aria-expanded={mapOpen}
+          onClick={() => setMapOpen(true)}
         >
-          <span />
-          <span />
+          The river
+          <svg viewBox="0 0 28 16" aria-hidden="true">
+            <path d="M1 3.5c3.2-2.4 6.3-2.4 9.5 0s6.3 2.4 9.5 0 5.4-2.1 7.5-.6" />
+            <path d="M1 12.5c3.2-2.4 6.3-2.4 9.5 0s6.3 2.4 9.5 0 5.4-2.1 7.5-.6" />
+          </svg>
         </button>
       </div>
 
-      {createPortal(
-        <div className={`header__mobile ${menuOpen ? 'is-open' : ''}`} inert={!menuOpen}>
-          <nav aria-label="Mobile navigation">{renderLinks()}</nav>
-          <a className="btn btn--solid header__mobile-cta" href={links.checkIn}>
-            Book a free check-in call
-          </a>
-        </div>,
-        document.body,
-      )}
+      <RiverMap open={mapOpen} onClose={() => setMapOpen(false)} />
     </header>
   )
 }

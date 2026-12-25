@@ -1,35 +1,36 @@
+import NextStop from '../components/NextStop'
 import PageHero from '../components/PageHero'
 import { contact, images, podcast } from '../data/content'
 
 export default function Podcast() {
   return (
     <>
-      <PageHero
-        eyebrow="Coming soon"
-        title="My PodcastTalks"
-        image={images.podcast}
-      >
-        <p className="lead">{podcast.lead}</p>
-        {podcast.body.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-        <a className="btn btn--outline" href={contact.instagram} target="_blank" rel="noreferrer">
-          Follow on Instagram for updates
-        </a>
+      <PageHero title="My PodcastTalks" image={images.podcast}>
+        <p className="hook">{podcast.lead}</p>
+        <div className="prose">
+          {podcast.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+        <div className="actions">
+          <a className="btn btn--soft" href={contact.instagram} target="_blank" rel="noreferrer">
+            Follow on Instagram for updates
+          </a>
+        </div>
       </PageHero>
 
-      <section className="section tone--rose">
+      <section className="section">
         <div className="container">
-          <div className="section__head">
-            <p className="eyebrow reveal">Upcoming talks</p>
-            <h2 className="section__title reveal">Episodes</h2>
+          <div className="section-head reveal">
+            <h2 className="h2">Coming soon</h2>
+            <p className="lead">The first episodes are on their way.</p>
           </div>
           <ol className="episodes">
             {podcast.episodes.map((ep, i) => (
               <li key={ep.number} className="episode reveal" style={{ transitionDelay: `${i * 90}ms` }}>
                 <span className="episode__number">{String(ep.number).padStart(2, '0')}</span>
                 <div>
-                  <h3 className="episode__title">{ep.title}</h3>
+                  <h3>{ep.title}</h3>
                   <p>{ep.subtitle}</p>
                 </div>
                 <span className="episode__tag">Soon</span>
@@ -38,6 +39,7 @@ export default function Podcast() {
           </ol>
         </div>
       </section>
+      <NextStop />
     </>
   )
 }

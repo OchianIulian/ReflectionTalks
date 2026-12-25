@@ -1,26 +1,27 @@
-import { links } from '../data/content'
-import Spiral from './Spiral'
+import BookButton from './BookButton'
 
 type CheckInBandProps = {
   title?: string
   text?: string
+  tone?: 'ivory' | 'blush'
 }
 
+// The last word on most pages: one calm invitation to the free call.
 export default function CheckInBand({
   title = 'Not sure where to start?',
   text = 'Book a free 20-minute check-in call. We get to know each other, explore where you are at, and find the perfect match for you.',
+  tone = 'ivory',
 }: CheckInBandProps) {
   return (
-    <section className="band tone--clay">
-      <div className="container band__inner reveal">
-        <Spiral className="band__spiral" />
-        <div>
-          <h2 className="band__title">{title}</h2>
-          <p className="band__text">{text}</p>
+    <section className={`section ${tone === 'blush' ? 'section--blush' : ''}`}>
+      <div className="container">
+        <div className="cta-box reveal">
+          <div>
+            <h2 className="h2">{title}</h2>
+            <p>{text}</p>
+          </div>
+          <BookButton>Book a free call</BookButton>
         </div>
-        <a className="btn btn--cream" href={links.checkIn}>
-          Book a free check-in call
-        </a>
       </div>
     </section>
   )
