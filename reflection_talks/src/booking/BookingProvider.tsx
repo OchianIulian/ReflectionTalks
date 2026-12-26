@@ -2,10 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useLocation } from 'react-router-dom'
 import { booking, contact, destiny, links, mailto, ui, welcome } from '../data/content'
 import { useToneAt } from '../hooks/useToneAt'
+import { lang } from '../lib/lang'
 import { lockScroll } from '../lib/motion'
 import { BookingContext, type BookingRequest } from './context'
 
-type Flow = { title: string; text: string; embed: string | null; email: string; steps?: string[] }
+type Flow = {
+  title: string
+  text: string
+  embed: string | null
+  form?: boolean // a Tally form: narrower window, and a thank-you of our own once it is sent
+  email: string
+  steps?: string[]
+}
 
 // Calendly and Tally both offer a page made to sit inside another site.
 function calendlyUrl(base: string) {
@@ -14,25 +22,45 @@ function calendlyUrl(base: string) {
   return `${base}${sep}embed_type=Inline&embed_domain=${host}&hide_gdpr_banner=1&background_color=fffdf9&text_color=2b1a14&primary_color=2b1a14`
 }
 
-function tallyUrl(id: string, plan?: string) {
-  const extra = plan ? `&plan=${encodeURIComponent(plan)}` : ''
-  return `https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1${extra}`
+// The hidden fields travel in the address: the form's language, and the trajectory chosen.
+function tallyUrl(id: string, hidden: Record<string, string> = {}) {
+  const params = new URLSearchParams({ alignLeft: '1', hideTitle: '1', transparentBackground: '1', lang, ...hidden })
+  return `https://tally.so/embed/${id}?${params}`
+}
+
+// Tally tells the page around it when a form is sent. The first short text answer is the name.
+type TallyField = { type?: string; answer?: { value?: unknown } }
+
+function sentFrom(event: MessageEvent): { name: string } | null {
+  if (event.origin !== 'https://tally.so' || typeof event.data !== 'string') return null
+  if (!event.data.includes('Tally.FormSubmitted')) return null
+  try {
+    const fields: TallyField[] = JSON.parse(event.data).payload?.fields ?? []
+    const value = fields.find((f) => f.type === 'INPUT_TEXT')?.answer?.value
+    return { name: typeof value === 'string' ? (value.trim().split(/\s+/)[0] ?? '') : '' }
+  } catch {
+    return { name: '' }
+  }
 }
 
 function flowFor({ kind, plan }: BookingRequest): Flow {
   if (kind === 'destiny') {
+    const id = booking.tally.destiny[lang]
     return {
       title: ui.booking.destinyTitle,
       text: ui.booking.destinyText(destiny.seats),
-      embed: booking.tally.destiny ? tallyUrl(booking.tally.destiny) : null,
+      embed: id ? tallyUrl(id) : null,
+      form: true,
       email: links.destiny,
     }
   }
   if (kind === 'gifts' && plan) {
+    const id = booking.tally.gifts[lang]
     return {
       title: plan,
       text: ui.booking.giftsText,
-      embed: booking.tally.gifts ? tallyUrl(booking.tally.gifts, plan) : null,
+      embed: id ? tallyUrl(id, { plan }) : null,
+      form: true,
       email: mailto(contact.bookingEmail, plan),
     }
   }
@@ -77,6 +105,7 @@ function useDockTucked() {
 export default function BookingProvider({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [request, setRequest] = useState<BookingRequest | null>(null)
+  const [sent, setSent] = useState<{ name: string } | null>(null)
   const dockTone = useToneAt('bottom')
   // on phones the button steps aside where it would cover the page or repeat a booking button
   const dockTucked = useDockTucked()
@@ -93,12 +122,25 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
     lockScroll(true)
   }, [request])
 
+  // While a window is open, listen for its form being sent.
+  useEffect(() => {
+    if (!request) return
+    const onMessage = (event: MessageEvent) => {
+      const result = sentFrom(event)
+      if (result) setSent(result)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [request])
+
   const onClose = () => {
     setRequest(null)
+    setSent(null)
     lockScroll(false)
   }
 
   const flow = request ? flowFor(request) : null
+  const showFrame = Boolean(flow?.embed) && !sent
 
   return (
     <BookingContext.Provider value={api}>
@@ -115,7 +157,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
 
       <dialog
         ref={dialogRef}
-        className={`booking ${flow?.embed ? 'booking--embed' : ''}`}
+        className={`booking ${showFrame ? 'booking--embed' : ''} ${showFrame && flow?.form ? 'booking--form' : ''}`}
         aria-labelledby="booking-title"
         data-lenis-prevent
         onClose={onClose}
@@ -134,12 +176,18 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
               <span />
               <span />
             </button>
-            <header className="booking__head">
-              <h2 id="booking-title">{flow.title}</h2>
-              <p>{flow.text}</p>
+            <header className="booking__head" role={sent ? 'status' : undefined}>
+              <h2 id="booking-title">{sent ? ui.booking.sentTitle(sent.name) : flow.title}</h2>
+              <p>{sent ? ui.booking.sentText : flow.text}</p>
             </header>
 
-            {flow.embed ? (
+            {sent ? (
+              <div className="actions">
+                <button type="button" className="btn btn--primary" onClick={() => dialogRef.current?.close()}>
+                  {ui.close}
+                </button>
+              </div>
+            ) : flow.embed ? (
               <iframe className="booking__frame" src={flow.embed} title={flow.title} />
             ) : (
               <div className="booking__soon">

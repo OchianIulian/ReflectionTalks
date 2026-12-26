@@ -97,6 +97,9 @@ export const nl: Text = {
       soon: 'Online boeken kan binnenkort. Stuur tot die tijd een korte e-mail, dan vinden we samen een moment.',
       email: 'Stuur een e-mail',
       instagram: 'Of een bericht op Instagram',
+      // ⚠️ nieuwe tekst, door Sabina te controleren
+      sentTitle: (name: string) => (name ? `Dank je, ${name}.` : 'Dank je.'),
+      sentText: 'Je bericht is bij mij. Ik lees ze allemaal zelf, en ik schrijf je snel per e-mail, zodat we samen een moment kiezen.',
     },
     invite: { question: 'Liever in het Nederlands?', action: 'Nederlands', close: 'Sluiten' },
   },

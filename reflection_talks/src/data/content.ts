@@ -4,7 +4,7 @@
 // Aici se pun laolaltă cu limba paginii deschise, așa că nu e nevoie să atingi vreo componentă.
 // ---------------------------------------------------------------------------
 
-import { lang } from '../lib/lang'
+import { lang, type Lang } from '../lib/lang'
 import { en, type Text } from './en'
 import { nl } from './nl'
 
@@ -77,13 +77,15 @@ export const links = {
 // Programările se deschid într-o fereastră peste pagină, fără să pleci de pe site.
 // ⚠️ Când Sabina are cont, aici se pun linkul de Calendly și ID-urile formularelor Tally
 // (ID-ul e partea de la final din tally.so/r/XXXX). Cât timp sunt goale, fereastra oferă email-ul.
-// ⚠️ Pentru olandeză: Calendly își alege singur limba după browser; la Tally e nevoie de un formular în olandeză.
+// Calendly își alege singur limba după browser; la Tally e câte un formular pentru fiecare limbă.
+// Fiecare formular Tally primește pe ascuns două câmpuri (Hidden fields, cu exact aceste nume):
+//   plan — trajectoria aleasă (numele în engleză, la fel în ambele limbi), lang — en sau nl.
 export const booking = {
   calendly: '', // apelul gratuit de 20 de minute, ex. 'https://calendly.com/sabina-oulham/20min'
   tally: {
-    destiny: '', // înscrierea la Your Next Destiny
-    gifts: '', // rezervarea unei trajectorii 1:1 (primește numele pachetului ca „plan”)
-  },
+    destiny: { en: '', nl: '' }, // înscrierea la Your Next Destiny
+    gifts: { en: 'PR0xOx', nl: 'Eq0RW2' }, // rezervarea unei trajectorii 1:1
+  } satisfies Record<string, Record<Lang, string>>,
 }
 
 // Newsletterul: același câmp de email în subsol (pe fiecare pagină), la finalul scrisorii de pe Story și pe Podcast.
