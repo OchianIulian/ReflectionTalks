@@ -65,8 +65,8 @@ export const contact = {
 export const mailto = (email: string, subject: string) =>
   `mailto:${email}?subject=${encodeURIComponent(subject)}`
 
-// Toate butoanele „Book a free call” folosesc links.checkIn.
-// Când Sabina are cont de Calendly, aici se pune linkul ei — o singură linie pentru tot site-ul.
+// Emailurile pe care le oferă fereastra de programare cât timp un calendar sau un formular lipsește.
+// Calendarul pentru apelul gratuit e mai jos, în booking.cal.
 export const links = {
   checkIn: mailto(contact.bookingEmail, t.mail.checkIn),
   destiny: mailto(contact.bookingEmail, t.mail.destiny),
@@ -75,13 +75,16 @@ export const links = {
 }
 
 // Programările se deschid într-o fereastră peste pagină, fără să pleci de pe site.
-// ⚠️ Când Sabina are cont, aici se pun linkul de Calendly și ID-urile formularelor Tally
+// ⚠️ Când Sabina are cont, aici se pun linkurile ei de Cal.com și ID-urile formularelor Tally
 // (ID-ul e partea de la final din tally.so/r/XXXX). Cât timp sunt goale, fereastra oferă email-ul.
-// Calendly își alege singur limba după browser; la Tally e câte un formular pentru fiecare limbă.
+// La Tally și la Cal.com e câte un formular / eveniment pentru fiecare limbă.
 // Fiecare formular Tally primește pe ascuns două câmpuri (Hidden fields, cu exact aceste nume):
 //   plan — trajectoria aleasă (numele în engleză, la fel în ambele limbi), lang — en sau nl.
 export const booking = {
-  calendly: '', // apelul gratuit de 20 de minute, ex. 'https://calendly.com/sabina-oulham/20min'
+  // Apelul gratuit de 20 de minute, pe Cal.com: partea de după cal.com/ din linkul evenimentului.
+  // ⚠️ Acum sunt evenimentele din contul de test al lui Andrei (calendarul lui, ora României).
+  // Când Sabina are contul ei, se pun aici linkurile ei: câte un eveniment pe limbă, cu limba setată în Cal.com.
+  cal: { en: 'andrei-ochian-ubwfal/free-call', nl: 'andrei-ochian-ubwfal/gratis-gesprek' },
   tally: {
     destiny: { en: '', nl: '' }, // înscrierea la Your Next Destiny
     gifts: { en: 'PR0xOx', nl: 'Eq0RW2' }, // rezervarea unei trajectorii 1:1

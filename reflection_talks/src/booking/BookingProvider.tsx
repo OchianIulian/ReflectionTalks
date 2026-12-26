@@ -10,17 +10,50 @@ type Flow = {
   title: string
   text: string
   embed: string | null
-  form?: boolean // a Tally form: narrower window, and a thank-you of our own once it is sent
+  // a Tally form: narrower window, and our own thank-you in its place once it is sent.
+  // The calendar stays after a booking: its confirmation shows the time and the calendar links.
+  form?: boolean
   email: string
   steps?: string[]
 }
 
-// Calendly and Tally both offer a page made to sit inside another site.
-function calendlyUrl(base: string) {
-  const sep = base.includes('?') ? '&' : '?'
-  const host = typeof window === 'undefined' ? '' : window.location.hostname
-  return `${base}${sep}embed_type=Inline&embed_domain=${host}&hide_gdpr_banner=1&background_color=fffdf9&text_color=2b1a14&primary_color=2b1a14`
+// Cal.com and Tally both offer a page made to sit inside another site.
+// The Cal.com address is the one its own embed script builds; the calendar talks to the page
+// through messages named CAL:<namespace>:<event>.
+const CAL = 'https://app.cal.com'
+const CAL_NS = 'rt'
+
+function calUrl(link: string) {
+  const params = new URLSearchParams({ embed: CAL_NS, embedType: 'inline', layout: 'month_view', theme: 'light' })
+  return `${CAL}/${link}/embed?${params}`
 }
+
+// Once the calendar says it is ready, the page answers (it stays hidden until then)
+// and sends the site's colours for its buttons and selected days.
+const calReplies = [
+  { originator: 'CAL', method: 'parentKnowsIframeReady' },
+  {
+    originator: 'CAL',
+    method: 'ui',
+    arg: { cssVarsPerTheme: { light: { 'cal-brand': '#2b1a14', 'cal-brand-text': '#fbf5ec' } } },
+  },
+]
+
+type CalMessage = {
+  fullType?: string
+  data?: { booking?: { responses?: { name?: unknown }; attendees?: { name?: unknown }[] } }
+}
+
+function calEvent(event: MessageEvent): { type: string; name: string } | null {
+  if (event.origin !== CAL || !event.data || typeof event.data !== 'object') return null
+  const { fullType, data } = event.data as CalMessage
+  const prefix = `CAL:${CAL_NS}:`
+  if (typeof fullType !== 'string' || !fullType.startsWith(prefix)) return null
+  const value = data?.booking?.responses?.name ?? data?.booking?.attendees?.[0]?.name
+  return { type: fullType.slice(prefix.length), name: firstName(value) }
+}
+
+const firstName = (value: unknown) => (typeof value === 'string' ? (value.trim().split(/\s+/)[0] ?? '') : '')
 
 // The hidden fields travel in the address: the form's language, and the trajectory chosen.
 function tallyUrl(id: string, hidden: Record<string, string> = {}) {
@@ -36,8 +69,7 @@ function sentFrom(event: MessageEvent): { name: string } | null {
   if (!event.data.includes('Tally.FormSubmitted')) return null
   try {
     const fields: TallyField[] = JSON.parse(event.data).payload?.fields ?? []
-    const value = fields.find((f) => f.type === 'INPUT_TEXT')?.answer?.value
-    return { name: typeof value === 'string' ? (value.trim().split(/\s+/)[0] ?? '') : '' }
+    return { name: firstName(fields.find((f) => f.type === 'INPUT_TEXT')?.answer?.value) }
   } catch {
     return { name: '' }
   }
@@ -68,7 +100,7 @@ function flowFor({ kind, plan }: BookingRequest): Flow {
     title: ui.booking.callTitle,
     text: ui.booking.callText,
     steps: welcome.firstSteps,
-    embed: booking.calendly ? calendlyUrl(booking.calendly) : null,
+    embed: booking.cal[lang] ? calUrl(booking.cal[lang]) : null,
     email: links.checkIn,
   }
 }
@@ -104,6 +136,7 @@ function useDockTucked() {
 // One booking window for the whole site, and a quiet button that is always there.
 export default function BookingProvider({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const frameRef = useRef<HTMLIFrameElement>(null)
   const [request, setRequest] = useState<BookingRequest | null>(null)
   const [sent, setSent] = useState<{ name: string } | null>(null)
   const dockTone = useToneAt('bottom')
@@ -122,12 +155,17 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
     lockScroll(true)
   }, [request])
 
-  // While a window is open, listen for its form being sent.
+  // While a window is open, listen for its form being sent or its call being booked.
   useEffect(() => {
     if (!request) return
     const onMessage = (event: MessageEvent) => {
       const result = sentFrom(event)
       if (result) setSent(result)
+      const cal = calEvent(event)
+      if (cal?.type === '__iframeReady') {
+        for (const reply of calReplies) frameRef.current?.contentWindow?.postMessage(reply, CAL)
+      }
+      if (cal?.type.startsWith('bookingSuccessful')) setSent((done) => done ?? { name: cal.name })
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
@@ -140,7 +178,7 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
   }
 
   const flow = request ? flowFor(request) : null
-  const showFrame = Boolean(flow?.embed) && !sent
+  const showFrame = Boolean(flow?.embed) && !(sent && flow?.form)
 
   return (
     <BookingContext.Provider value={api}>
@@ -178,17 +216,17 @@ export default function BookingProvider({ children }: { children: ReactNode }) {
             </button>
             <header className="booking__head" role={sent ? 'status' : undefined}>
               <h2 id="booking-title">{sent ? ui.booking.sentTitle(sent.name) : flow.title}</h2>
-              <p>{sent ? ui.booking.sentText : flow.text}</p>
+              <p>{sent ? (flow.form ? ui.booking.sentText : ui.booking.bookedText) : flow.text}</p>
             </header>
 
-            {sent ? (
+            {sent && !showFrame ? (
               <div className="actions">
                 <button type="button" className="btn btn--primary" onClick={() => dialogRef.current?.close()}>
                   {ui.close}
                 </button>
               </div>
             ) : flow.embed ? (
-              <iframe className="booking__frame" src={flow.embed} title={flow.title} />
+              <iframe ref={frameRef} className="booking__frame" src={flow.embed} title={flow.title} />
             ) : (
               <div className="booking__soon">
                 {flow.steps && (

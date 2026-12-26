@@ -50,7 +50,7 @@ export const en = {
 
   quote: 'Just one glimpse in an honest Reflection is needed to open up the Gateway to our natural Self.',
 
-  // Subiectele emailurilor care se deschid din butoane (cât timp nu există Calendly și Tally).
+  // Subiectele emailurilor care se deschid din butoane (cât timp nu există Cal.com și Tally).
   mail: {
     checkIn: 'Free Check-in Call',
     destiny: 'Your Next Destiny Program',
@@ -99,6 +99,7 @@ export const en = {
       // after the form is sent; ⚠️ new text, to check with Sabina (and how soon she answers)
       sentTitle: (name: string) => (name ? `Thank you, ${name}.` : 'Thank you.'),
       sentText: 'Your message is with me. I read every one myself, and I will write to you soon by email so we can choose a moment together.',
+      bookedText: 'Your call is booked. The time and the video link are in your email.',
     },
     // The little note for visitors whose browser speaks the other language (in that language).
     invite: { question: 'Prefer English?', action: 'English', close: 'Close' },

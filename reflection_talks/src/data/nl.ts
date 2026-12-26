@@ -100,6 +100,7 @@ export const nl: Text = {
       // ⚠️ nieuwe tekst, door Sabina te controleren
       sentTitle: (name: string) => (name ? `Dank je, ${name}.` : 'Dank je.'),
       sentText: 'Je bericht is bij mij. Ik lees ze allemaal zelf, en ik schrijf je snel per e-mail, zodat we samen een moment kiezen.',
+      bookedText: 'Je gesprek staat gepland. De tijd en de videolink vind je in je e-mail.',
     },
     invite: { question: 'Liever in het Nederlands?', action: 'Nederlands', close: 'Sluiten' },
   },
