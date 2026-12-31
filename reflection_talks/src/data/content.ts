@@ -86,7 +86,7 @@ export const booking = {
   // Când Sabina are contul ei, se pun aici linkurile ei: câte un eveniment pe limbă, cu limba setată în Cal.com.
   cal: { en: 'andrei-ochian-ubwfal/free-call', nl: 'andrei-ochian-ubwfal/gratis-gesprek' },
   tally: {
-    destiny: { en: '', nl: '' }, // înscrierea la Your Next Destiny
+    destiny: { en: '5X2RGd', nl: 'dbPrDA' }, // înscrierea la Your Next Destiny
     gifts: { en: 'PR0xOx', nl: 'Eq0RW2' }, // rezervarea unei trajectorii 1:1
   } satisfies Record<string, Record<Lang, string>>,
 }

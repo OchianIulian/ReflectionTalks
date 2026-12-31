@@ -81,7 +81,7 @@ function flowFor({ kind, plan }: BookingRequest): Flow {
     return {
       title: ui.booking.destinyTitle,
       text: ui.booking.destinyText(destiny.seats),
-      embed: id ? tallyUrl(id) : null,
+      embed: id ? tallyUrl(id, { plan: destiny.title }) : null,
       form: true,
       email: links.destiny,
     }
